@@ -1,4 +1,4 @@
-"""Reel 社区版工作台的本机助手连接。启动、检测和移动目录均不会修改助手规则。"""
+"""完整工作台的本机助手连接。启动、检测和移动目录均不会修改助手规则。"""
 import datetime
 import hashlib
 import json
@@ -8,9 +8,9 @@ import threading
 import uuid
 
 IDS = ('codex', 'deepseek', 'doubao', 'claude', 'antigravity')
-SLUG = 'framedesk-video-community'
-BEGIN = '<!-- framedesk-video-community:begin v1 -->'
-END = '<!-- framedesk-video-community:end -->'
+SLUG = 'framedesk-video-full'
+BEGIN = '<!-- framedesk-video-full:begin v1 -->'
+END = '<!-- framedesk-video-full:end -->'
 LOCK = threading.RLock()
 HOME = Path.home()
 LOCAL = Path(os.environ.get('LOCALAPPDATA') or HOME / 'AppData/Local')
@@ -84,7 +84,7 @@ def content(k):
     text = rule(k)
     return (f'{BEGIN}\n{text}\n{END}\n'.encode(), f"""---
 name: {SLUG}
-description: 视频制作、剪辑、教程、选题、动画、动效、三维、字幕、配音、视频修改与复核时，先读本机Reel 社区版工作台要求与思路树。
+description: 视频制作、剪辑、教程、选题、动画、动效、三维、字幕、配音、视频修改与复核时，先读本机完整工作台要求与思路树。
 ---
 
 {text}
@@ -212,7 +212,7 @@ def inspect(k, disconnect=False):
             raise ValueError('规则不是 UTF-8 文本，保留原件。')
         if 'video-studio-local:begin' in other or ('session_read.py' in other and 'guide.py' in other):
             raise ValueError('已有其他总技能入口，保留现有配置。')
-        if 'framedesk-video:begin' in other or 'framedesk-video-full:begin' in other:
+        if 'framedesk-video:begin' in other:
             raise ValueError('体验版入口仍在使用。请先在原工作台断开该助手。')
         if info and (block, y) != content(k):
             raise ValueError('工作台位置已变动或连接不完整，请断开后重连。')
@@ -302,7 +302,7 @@ def api(body):
         raise ValueError('无此操作')
     with LOCK:
         if ROOT is None:
-            return dict(error='未定位Reel 社区版工作台。')
+            return dict(error='未定位完整工作台。')
         note = ''
         try:
             count = coverage()

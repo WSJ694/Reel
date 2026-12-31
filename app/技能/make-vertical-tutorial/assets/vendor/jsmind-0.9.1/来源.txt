@@ -1,0 +1,5 @@
+jsMind 0.9.1 · BSD-3-Clause
+https://github.com/hizzgdev/jsmind
+https://registry.npmjs.org/jsmind/-/jsmind-0.9.1.tgz
+原始包 SHA256 f058ace63b39a3f6017c1216036743bb0a247736736e8f61d513a312626570e1
+本机使用原包中的 es6/jsmind.js、style/jsmind.css 和 LICENSE。工作台的交互与样式独立保存在 assets/tree.js 和 assets/studio.css。

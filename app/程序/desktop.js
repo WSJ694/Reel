@@ -74,11 +74,11 @@
   const brand=el('.brand'),key=el('#keyHelp');
   const logo='<img class="fdIcon" alt="" src="'+fd.assets+'framedesk.png">';
   brand.querySelector('svg')?.remove();brand.insertAdjacentHTML('afterbegin',logo);
-  const links=[['import','导入图片或视频'],['library','我的素材'],['files','打开总技能目录'],['workspace','我的工作区'],['help','键盘快捷键'],['info','关于软件']];
+  const links=[['import','导入图片或视频'],['library','我的素材'],['files','打开总技能目录'],['workspace','我的工作区'],...(owner?[['samples','打开独立版']]:[]),['help','键盘快捷键'],['info','关于软件']];
   key.style.display='none';
-  key.insertAdjacentHTML('afterend','<button id="fdMenuBtn" title="软件菜单 · 导入素材与工作区" aria-haspopup="true" aria-expanded="false" aria-label="软件菜单">'+svg('menu')+'</button><section hidden id="fdMenu"><div>'+logo+'<span>Reel<small>'+(owner?'本机工作台':'社区版')+'　2.1.4</small></span></div>'+links.map(([k,t])=>'<button data-fd="'+k+'">'+svg(k)+t+'</button>').join('')+'</section>');
+  key.insertAdjacentHTML('afterend','<button id="fdMenuBtn" title="软件菜单 · 导入素材与工作区" aria-haspopup="true" aria-expanded="false" aria-label="软件菜单">'+svg('menu')+'</button><section hidden id="fdMenu"><div>'+logo+'<span>Reel<small>'+(owner?'本机工作台':'四库完整版')+'　2.1.4</small></span></div>'+links.map(([k,t])=>'<button data-fd="'+k+'">'+svg(k)+t+'</button>').join('')+'</section>');
   const about=document.createElement('dialog');about.id='fdAbout';
-  about.innerHTML=logo+'<h2>Reel</h2><p>Windows 桌面版　2.1.4</p><p>四库内置 32 个可编辑 SVG 小样，均支持本地取用。<br>导入自己的图片或视频，按镜头用途放入思路树。</p><p>'+(owner?'已连接本机总技能，原有笔记和项目继续使用。':'你的导入素材、选材、笔记和助手连接保存在自己的电脑上。')+'</p><p>源工程与预览可用范围请看各条目说明。</p><button data-fd="settings">第三方许可</button><button id="fdClose">知道了</button>';
+  about.innerHTML=logo+'<h2>Reel</h2><p>Windows 桌面版　2.1.4</p><p>灵感库 363 项　·　效果与转场 328 项<br>MotionFace 110 项　·　E 盘源码库 282 项<br>72 个独立组件（含 2 个动作样稿）<br>51 项制作要求　·　58 项配套技能</p><p>'+(owner?'已连接本机总技能，原有笔记和项目继续使用。':'你的导入素材、选材、笔记和助手连接保存在自己的电脑上。')+'</p><p>源工程与预览可用范围请看各条目说明。</p><button data-fd="settings">第三方许可</button><button id="fdClose">知道了</button>';
   document.body.append(about);
   el('#fdClose').onclick=()=>about.close();
   const button=el('#fdMenuBtn'),menu=el('#fdMenu');

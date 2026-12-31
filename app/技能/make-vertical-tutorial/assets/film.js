@@ -137,7 +137,6 @@ const filmDesk=(()=>{
  }
  function eligible(x){
   if(!deskTree.libraryMaterial(x))return false;
-  if(x.motion)return true;
   if(x.g!==groups[1])return !!(poster(x)||x.video||special(x));
   const f=fxSamples[x.id];
   return !!(f&&(f.kind==='control'||f.kind==='wave'||f.kind==='compare'&&f.files?.length))
@@ -171,7 +170,7 @@ const filmDesk=(()=>{
   return picks.slice(mid).concat(picks.slice(0,mid))
  }
  // 几乎纯色的封面直接停在现有原片的具体时刻，不改动四库。
- const coverTime=new Map();
+ const coverTime=new Map(Object.entries({"Koda 灵感|z52-claim-to-mark":4.404,"Koda 灵感|z54-dot-to-system":2.733,"Koda 灵感|p53-integrations-launch-arrow":1.733,"Koda 灵感|z65-intro-to-create-button":3.367,"效果与转场|builtin.eyedropper-fill@1":0,"效果与转场|builtin.color-link@1":0,"效果与转场|builtin.aux-channel-extract@1":0,"效果与转场|builtin.identifier@1":0,"MotionFace|49e6587c":20.5,"MotionFace|9242b5ee":10.167,"MotionFace|a589ef2a":97.967,"MotionFace|76e411c3":7.8,"MotionFace|e8855dfe":0,"MotionFace|0b5aea77":0,"MotionFace|6b84bbf5":0,"MotionFace|3fb9f446":0,"MotionFace|e54f5672":0,"MotionFace|9a9fa65f":0,"MotionFace|9e188013":0,"MotionFace|b8465a7b":10.167,"MotionFace|c7c779b1":6.0,"MotionFace|c6cf5711":5.733,"MotionFace|1e5c08ce":4.5,"MotionFace|88ad9830":2.3,"MotionFace|bdde2b16":2.167,"MotionFace|fcdd866d":7.88,"E 盘源码|035":29.0,"E 盘源码|062":13.6,"E 盘源码|128":14.433,"E 盘源码|244":8.7,"E 盘源码|256":12.3,"E 盘源码|266":13.783}));
  function stripStill(x){
   const fallback=x.g===groups[1]||poster(x)?still(x):'';
   if(!coverTime.has(x.uid)&&fallback)return fallback;

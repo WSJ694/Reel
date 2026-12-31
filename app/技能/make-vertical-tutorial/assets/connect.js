@@ -24,7 +24,7 @@ dlg.innerHTML='<div class="ap-head"><h2 id="ap-title">连接助手</h2><button i
  '<article class="ap-tile ap-others"><div class="ap-identity"><div class="ap-other-icon"><svg viewBox="0 0 24 24"><path d="M4 9V5a1 1 0 011-1h4m6 0h4a1 1 0 011 1v4m0 6v4a1 1 0 01-1 1h-4m-6 0H5a1 1 0 01-1-1v-4M7.5 12h9M12 7.5v9"/></svg></div><div><h3>其他助手</h3><span>支持读取本地文件的客户端</span></div></div><div class="ap-actions"><span class="ap-state">手动接入</span><button id="apCopy">复制规则</button></div><p class="ap-info">将规则粘贴到该助手的常驻指令中。</p></article></div>'+
  '<div class="ap-msg" role="status" aria-live="polite"></div>'+
  '<div class="ap-bottom"><div class="ap-meter"><i></i><span>本地工作台</span></div><button id="apMore" aria-expanded="false" aria-controls="apHelp">使用说明 <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></div>'+
- '<div id="apHelp" hidden><p>仅修改对应助手的本地技能和规则，保留原有内容。断开只移除本工作台添加的部分。图标仅用于识别相应助手。</p><p>入口已配置表示本地规则已写入并回读，使用其他视频规则时可在 Codex 专用工作区内单独连接。实际使用时，新开视频对话，按客户端提示允许访问本机文件。豆包请在“工作”默认工作区启用技能。普通网页聊天不在连接范围内。</p><p>工作台只记录规则输出的时间与段数，不保存聊天。输出完整也不等于模型已经理解。使用助手时，模型可能收到它所读取的内容。不能访问本机文件的助手无法自动读取。</p></div>';
+ '<div id="apHelp" hidden><p>仅修改对应助手的本地技能和规则，保留原有内容。断开只移除本工作台添加的部分。图标由 Reel 绘制，名称只说明对应客户端。Reel 与各服务独立。</p><p>入口已配置表示本地规则已写入并回读，使用其他视频规则时可在 Codex 专用工作区内单独连接。实际使用时，新开视频对话，按客户端提示允许访问本机文件。豆包请在“工作”默认工作区启用技能。普通网页聊天不在连接范围内。</p><p>工作台只记录规则输出的时间与段数，不保存聊天。输出完整也不等于模型已经理解。使用助手时，模型可能收到它所读取的内容。不能访问本机文件的助手无法自动读取。</p></div>';
 document.body.append(dlg);
 const el=q=>dlg.querySelector(q),msg=el('.ap-msg');
 let pending=false,info=null;
@@ -104,7 +104,7 @@ dlg.addEventListener('click',e=>{
 dlg.addEventListener('keydown',e=>e.stopPropagation());
 el('#apMore').onclick=e=>{const h=el('#apHelp');h.hidden=!h.hidden;e.currentTarget.setAttribute('aria-expanded',String(!h.hidden));if(!h.hidden)h.scrollIntoView({block:'nearest'})};
 el('#apCopy').onclick=async()=>{
- const t=info?.rule;
+ const t=!FrameDesk.owner?info?.rule:!FrameDesk.local?'新视频对话先用本地文件工具读取 %LOCALAPPDATA%/FrameDesk/Shared 下的制作要求.md、开场五秒.md 和思路树.md，每次开工重读开场五秒，用户未明确制作或未确认画幅不开工。':'仅对视频相关的新会话，先运行 python -B -X utf8 "$HOME/Desktop/视频制作总技能/scripts/session_read.py" --part 1，按末尾提示读完所有段。每次开工、续做和返工先调用 python -B -X utf8 "$HOME/Desktop/视频制作总技能/scripts/guide.py" opening，重读开场五秒。未明确要求做片或未确认本期画幅不开工。不猜测、不上传私密资料，不能读取就说明原因。';
  if(!t){say('请先检测本机文档。',true);return}
  try{await navigator.clipboard.writeText(t);el('#apCopy').textContent='已复制';setTimeout(()=>el('#apCopy').textContent='复制规则',2300)}
  catch{el('#apHelp').hidden=false;el('#apMore').setAttribute('aria-expanded','true');let a=el('#apHelp textarea');if(!a){a=document.createElement('textarea');a.readOnly=true;el('#apHelp').append(a)}a.value=t;a.select()}

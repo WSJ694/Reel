@@ -6,7 +6,7 @@ body header:has(#linkApps){width:clamp(345px,26vw,520px);gap:10px}
 .ap-cluster{display:flex;align-items:center;isolation:isolate}
 .ap-cluster img{position:relative;display:block;box-sizing:content-box;width:22px;height:22px;border-radius:9px;background:white;box-shadow:0 0 0 1.3px #fff,0 1px 3px #33261244;object-fit:cover;transition:transform .24s cubic-bezier(.16,.85,.15,1)}
 .ap-cluster img+img{margin-left:-5px}
-.ap-cluster img.ap-codex{background:#fff}
+
 #linkApps:hover img:nth-child(1){transform:rotate(-11deg) translate(-1px,-1px)}
 #linkApps:hover img:nth-child(2){transform:rotate(-4deg) translate(-1px,-4px)}
 #linkApps:hover img:nth-child(3){transform:rotate(6deg) translate(1px,-3px)}
@@ -40,7 +40,7 @@ dialog#appLinkPane{inset:0;position:fixed;overflow:auto;overscroll-behavior:cont
 .ap-tile[data-client=claude]{--ap-bg:#fce9dd;--ap-line:#d58362}
 .ap-identity{gap:15px}
 .ap-identity img{height:54px;width:54px;object-fit:cover;border-radius:14px;box-shadow:0 2px 4px #24221112,0 6px 17px #2422110d;transition:transform .24s cubic-bezier(.15,.8,.24,1)}
-.ap-identity img.ap-codex{background:#fff;padding:3px}
+
 .ap-tile:hover .ap-identity img{transform:rotate(-5deg) translateY(-2px)}
 #appLinkPane h3{font-size:21px;line-height:1.35;font-weight:730;letter-spacing:-.45px}
 .ap-identity span{font-size:12.5px;color:#61615a}
@@ -96,7 +96,7 @@ dialog#appLinkPane{width:min(1032px,94vw)}
 @media(min-width:1091px) and (max-width:1290px){#search{padding-inline:8px;gap:4px}#search input{font-size:11.5px}}
 @media(max-width:1180px){#search input::placeholder{color:transparent}#search:focus-within{position:absolute;width:260px;max-width:260px;right:138px;z-index:2}#search:focus-within input::placeholder{color:#69685e}}
 @media(max-width:1370px){#linkApps{padding-inline:8px}}
-#appLinkPane .ap-identity img.ap-antigravity{padding:4px;background:#fff}
+
 
 
 #appLinkPane .ap-tile[data-client]{position:relative;height:auto;min-width:0}
@@ -108,3 +108,7 @@ dialog#appLinkPane{width:min(1032px,94vw)}
 #appLinkPane .ap-tile .reelMeter{position:absolute;bottom:0;left:0;width:var(--progress,0%);height:3px;background:#db4e1c;pointer-events:none}
 #appLinkPane .ap-tile[data-progress=done] .reelMeter{background:#14674c}
 #appLinkPane .ap-actions{gap:4px;flex-wrap:wrap}
+
+/* Reel 的本地功能图标，不使用各厂商的标志。 */
+#appLinkPane .ap-identity img{background:transparent;padding:0;border-radius:26%}
+#linkApps .ap-cluster img{border-radius:26%;background:transparent}

@@ -8,4 +8,10 @@ Reel 是独立的 Windows 桌面项目。程序中提到的助手和产品名称
 - Windows 程序通过 [Microsoft WebView2](app/程序/声明/WebView2-LICENSE.txt) 载入本地页面。另见 [WebView2 第三方声明](app/程序/声明/WebView2-NOTICE.txt)。
 - 发行包使用 [Python 嵌入式运行环境](app/程序/声明/Python-LICENSE.txt)。原始运行库的声明随包保留。
 
-公开版的 SVG 小样可取用副本进行本地编辑和练习。第三方组件保留各自许可。本仓库未另行授予整套程序或素材的商业再分发许可。
+## 四库与配套技能
+
+发布包保留各条目的来源信息、配套目录、工程声明和本地实现说明。素材、字体、音画、品牌、代码和第三方工程各有自己的条款。Reel 的提供不代表另行授予第三方作品的商用或再分发权限。连接图标由 Reel 绘制，产品名称仅用于说明对应的客户端，Reel 与各厂商无官方合作或背书关系。请查看 [资源与工具声明](app/程序/声明/资源与工具.txt)、[应用图标说明](app/程序/声明/应用图标.txt) 和各目录内的许可。
+
+- Node.js 的声明在安装包的 `程序/node/LICENSE`。Remotion、React 及其扩展在相应工程依赖目录下保存各自声明。
+- 若启用方木依赖准备，辅助程序会直接从 [Gyan 的 Windows FFmpeg 构建](https://github.com/GyanD/codexffmpeg/releases/tag/9.1) 和 [Canvas 的 npm 发行包](https://www.npmjs.com/package/@napi-rs/canvas) 获取对应文件。校验值、地址及版本见[辅助程序](installer/fangmu.py)。FFmpeg 声明和 Canvas 声明随运行库落在安装目录。其他软件、第三方账号和服务额度需使用者自行配置。
+- 47 份参考拆解和 8 份课程笔记用于学习。未附带私人录音、参考原片、人物原图与历史项目。部分外部技能的带音乐演示媒体未随附。

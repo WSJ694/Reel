@@ -1,0 +1,4 @@
+interface:
+  display_name: "方木科技实操动效"
+  short_description: "用双段混剪开场、原景口播、操作特写和清脆按键声剪出科技教学视频"
+  default_prompt: "请用 $fangmu-motion 剪辑我提供的口播素材，保留原话顺序，用两段实操结果做开场，给我可播放的精修成片。"

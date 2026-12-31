@@ -7,7 +7,7 @@ using System.Windows.Forms;
 using System.Runtime.InteropServices;
 [assembly:AssemblyTitle("Reel")]
 [assembly:AssemblyProduct("Reel")]
-[assembly:AssemblyDescription("Reel · 社区版")]
+[assembly:AssemblyDescription("Reel · 四库完整版")]
 [assembly:AssemblyVersion("2.1.4.0")]
 [assembly:AssemblyFileVersion("2.1.4.0")]
 class Launch {
@@ -25,9 +25,22 @@ class Launch {
    string root=AppDomain.CurrentDomain.BaseDirectory;
    bool personal=false;
    string live=Path.Combine(home,".codex","skills","make-vertical-tutorial");
-   string mode="Community";
-   title+="  ·  "+(personal?"本机工作台":"社区版");
+#if OWNER
+   personal=true;
+   root=File.ReadAllText(Path.Combine(app,"完整程序位置.txt"),Encoding.UTF8).Trim();
+#endif
+#if VERIFY
+   app=Path.Combine(root,"..","验收隔离区");
+   app=Path.GetFullPath(app);
+   personal=Array.IndexOf(args,"--owner")>=0;
+   title+=" 验收";
+#endif
+   string mode=personal?"Personal":"Complete";
+   title+="  ·  "+(personal?"本机工作台":"四库完整版");
    string id="Studio.Reel."+mode;
+#if VERIFY
+   id+=".Verify";
+#endif
    SetCurrentProcessExplicitAppUserModelID(id);
    bool created;
    using(var mutex=new Mutex(true,@"Local\"+id,out created)){
@@ -38,11 +51,19 @@ class Launch {
     AppDomain.CurrentDomain.AssemblyResolve+=(s,a)=>{string n=new AssemblyName(a.Name).Name;
      if(n=="Microsoft.Web.WebView2.WinForms"||n=="Microsoft.Web.WebView2.Core")return Assembly.LoadFrom(Path.Combine(bin,n+".dll"));return null;};
     Environment.CurrentDirectory=bin;
+#if VERIFY
+    string lib="Verify.dll";
+#else
     string lib="Desk.dll";
+#endif
     Assembly.LoadFrom(Path.Combine(bin,lib)).GetType("DesktopApp").GetMethod("Run").Invoke(null,new object[]{bin,Path.Combine(app,mode),personal?live:"",title});
    }
   }catch(Exception e){
+#if VERIFY
+   File.WriteAllText(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"../验收错误.txt"),e.ToString());
+#else
    MessageBox.Show("无法打开工作台。\n"+e.GetBaseException().Message,title,MessageBoxButtons.OK,MessageBoxIcon.Error);
+#endif
   }
  }
 }

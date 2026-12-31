@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#101716"/><text x="24" y="33" font-size="26" text-anchor="middle" fill="white" font-family="Segoe UI, sans-serif" font-weight="700">C</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="Reel · 命令窗口">
+ <title>Reel · 命令窗口</title>
+ <defs><linearGradient id="face" x1="0" y1="0" x2=".36" y2="1"><stop stop-color="#ff8048"/><stop offset="1" stop-color="#ff5922"/></linearGradient></defs>
+ <rect width="96" height="96" rx="25" fill="url(#face)"/>
+ <rect x="18" y="21" width="60" height="54" rx="10" fill="#191d23"/>
+ <path d="M30 38l10 10-10 10M48 59h15" fill="none" stroke="#fffcf4" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+ <rect x="55" y="29" width="14" height="5" rx="2.5" fill="#ff8048"/>
+</svg>

@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>动画与转场 · 桌面参考库</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#f4f4ef;color:#191f23;font:16px/1.65 "Microsoft YaHei",sans-serif}header,main{max-width:1440px;margin:auto;padding:24px 4vw}header{padding-top:4vw}h1{font-size:clamp(30px,4.3vw,70px);letter-spacing:-.04em;margin:8px 0}small,summary{color:#546367}strong{color:#006965}input{width:100%;font:inherit;border:1px solid #bac6c5;background:white;border-radius:10px;padding:14px 18px;margin:16px 0}article{background:white;padding:2.4vw;border-radius:18px;margin-bottom:28px}h2{margin:6px 0 16px}button{font:inherit;background:#11433e;color:white;border:none;padding:9px 18px;border-radius:8px;cursor:pointer}aside{float:right}figure{overflow:auto;margin:0 -1vw}img{width:100%;min-width:970px;display:block}section{display:grid;grid-template-columns:1fr 1fr;gap:4px 28px}p{margin:10px 0}video{display:block;max-height:60vh;width:100%;margin-top:16px;background:#14191a}details{overflow-wrap:anywhere}button:hover{background:#04685d}@media(max-width:700px){section{display:block}aside{float:none}article{padding:16px}}nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}nav button{background:#e1ebe6;color:#16443e;border-radius:20px;padding:4px 14px;font-size:14px}nav button:hover,nav button[aria-pressed=true]{color:white;background:#16443e}aside{display:flex;gap:8px;flex-wrap:wrap}aside button{font-size:14px}article h2{clear:both}#pending{max-height:180px;overflow:auto}article small{overflow-wrap:anywhere}.vbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}button:focus-visible{outline:3px solid #f28f56}</style>
+<header><strong>桌面参考库　/　逐镜学习</strong><h1>动画与转场</h1><div id="info"></div><input id="q" type="search" aria-label="查找动作" placeholder="试试「展示结果」「对比差异 双机」「视差」，空格组合多个条件"><nav id="filters" aria-label="常用动作"></nav><small id="count"></small><details><summary>查看待补的原片</summary><div id="pending"></div></details></header>
+<main id="results"></main><script>
+const data=__DATA__, el=id=>document.getElementById(id), add=(p,tag,t)=>{let e=document.createElement(tag);e.textContent=t||'';p.append(e);return e}
+el('info').textContent='双审及动作拆解均完成 '+data.items.length+' 条　·　待补 '+data.todo.length+' 条　·　'+data.time.slice(0,16).replace('T',' ')
+for(const t of data.todo)add(el('pending'),'small',t).style.display='block'
+const tags=['全部',...new Set(data.items.flatMap(it=>it.用途||[]))];for(const word of ['遮挡','视差','翻面','焦点','穿入','双机','字形','错峰'])if(data.items.some(i=>[i.名称,i.动画,i.转场,i.风格,i.改造].join(' ').includes(word))&&!tags.includes(word))tags.push(word)
+for(const tag of tags){let btn=add(el('filters'),'button',tag);btn.onclick=()=>{el('q').value=tag==='全部'?'':tag;show()}}
+function show(){
+document.querySelectorAll('video').forEach(v=>v.pause())
+for(let btn of el('filters').children)btn.setAttribute('aria-pressed',btn.textContent===(el('q').value.trim()||'全部'))
+const words=el('q').value.trim().toLowerCase().split(/\s+/), box=el('results');box.replaceChildren()
+let n=0
+for(let item of data.items){
+if(!words.every(w=>[item.用途,item.标题,item.编号,item.名称,item.动画,item.转场,item.风格,item.改造,item.使用限制,item.路径].join(' ').toLowerCase().includes(w)))continue
+let a=add(box,'article');n++
+let controls=add(a,'aside'),b=add(controls,'button','原速回看'),ab=add(controls,'button','循环看交接')
+add(a,'small',item.编号+'　/　'+item.秒.join(' – ')+' 秒　·　'+(item.用途||[]).join(' / '))
+add(a,'h2',item.名称+'　·　'+item.标题)
+if(item.使用限制){const warning=add(a,'p',item.使用限制);warning.style.cssText='background:#fff1d7;color:#844508;border-left:4px solid #c57924;padding:10px 14px'}
+let img=add(add(a,'figure'),'img');img.loading='lazy';img.alt=item.名称+' 连续动作位置对照';img.src=item.图
+let s=add(a,'section')
+for(let k of ['动画','转场','风格','改造']){let p=add(s,'p');add(p,'strong',k+'　');p.append(item[k])}
+const start=Math.max(0,item.秒[0]-.45),end=item.秒[1]+.45;
+function openClip(repeat){
+ let v=a.querySelector('video')
+ if(!v){
+  v=add(a,'video');v.controls=true;v.playsInline=true;v.src=item.原片
+  const bar=add(a,'div');bar.className='vbar'
+  for(const sp of [1,.5,.25])add(bar,'button',sp===1?'原速':sp+' 倍').onclick=()=>v.playbackRate=sp
+  let note=add(bar,'small','');let full=add(bar,'a','打开本地原片');full.href=item.原片
+  add(bar,'button','收起').onclick=()=>{v.pause();v.remove();bar.remove()}
+  v.onplay=()=>document.querySelectorAll('video').forEach(u=>{if(u!==v)u.pause()})
+  v.onseeked=()=>{note.textContent=v.currentTime.toFixed(3)+' 秒'}
+  v.ontimeupdate=()=>{note.textContent=(v.dataset.part==='1'?'循环 · ':'')+v.currentTime.toFixed(3)+' 秒'}
+  v.addEventListener('error',()=>note.textContent='浏览器未能解码。请用本地播放器打开，或先刷新参考索引。')
+  const cycle=()=>{if(!v.isConnected)return;if(v.dataset.part==='1'&&!v.paused&&v.currentTime>=end)v.currentTime=start;requestAnimationFrame(cycle)};cycle()
+  v.onended=()=>{if(v.dataset.part==='1'){v.currentTime=start;v.play().catch(()=>{})}}
+ }
+ v.dataset.part=repeat?'1':'0';v.playbackRate=1
+ v.currentTime=start;v.play().catch(()=>{});v.scrollIntoView({behavior:'smooth',block:'center'})
+}
+if(item.避免&&!item.使用限制)add(a,'small','试剪时留意　'+item.避免)
+b.onclick=()=>openClip(false);ab.onclick=()=>openClip(true)
+}
+el('count').textContent='找到 '+n+' 组　·　图带标出原片时码，点击回看前后动作。改造是试剪想法，需在新素材上验证。'
+}function readQuery(){try{el('q').value=decodeURIComponent(location.hash.slice(1))}catch{}show()}el('q').oninput=show;window.onhashchange=readQuery;readQuery()
+</script></html>

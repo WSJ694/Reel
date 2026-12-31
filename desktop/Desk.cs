@@ -30,6 +30,9 @@ public partial class DesktopApp:Form {
   view.Dock=DockStyle.Fill;view.DefaultBackgroundColor=BackColor;Controls.Add(view);
   Directory.CreateDirectory(storage);
   Shown+=Start;FormClosing+=ClosingApp;FormClosed+=delegate{StopWorker();};
+#if VERIFY
+  ShowInTaskbar=false;Opacity=0;
+#endif
  }
  [System.Runtime.InteropServices.DllImport("user32.dll")]
  static extern uint GetDpiForWindow(IntPtr hwnd);
@@ -103,6 +106,9 @@ public partial class DesktopApp:Form {
   pi.RedirectStandardInput=true;pi.RedirectStandardOutput=true;pi.RedirectStandardError=true;
   pi.StandardOutputEncoding=Encoding.UTF8;pi.StandardErrorEncoding=Encoding.UTF8;
   pi.EnvironmentVariables["FD_DATA"]=storage;pi.EnvironmentVariables["FD_LIVE"]=skill;
+#if VERIFY
+  if(!local){ pi.EnvironmentVariables["LOCALAPPDATA"]=Path.GetDirectoryName(storage);pi.EnvironmentVariables["USERPROFILE"]=Path.GetDirectoryName(storage); }
+#endif
   backend=Process.Start(pi);backend.BeginErrorReadLine();
  }
  async Task<string> Send(string raw){
@@ -154,14 +160,34 @@ public partial class DesktopApp:Form {
    core.NavigationCompleted+=async (o,a)=>{
     if(!a.IsSuccess){Fail("页面加载失败，已保留本机工作区。");return;}
     ready=true;
+#if VERIFY
+    await Probe();
+#else
     await Task.Yield();
+#endif
    };
+#if VERIFY
+   string stage=Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"..","guest");
+   if(!File.Exists(Path.Combine(stage,"use-installed"))){
+    string page=File.ReadAllText(location,Encoding.UTF8);
+    foreach(string n in new string[]{"film.js","tree.js","branches.js","pins.js","hub.js","studio.css"}){
+     string prod=Path.GetFullPath(Path.Combine(bin,"..","技能","make-vertical-tutorial","assets",n));
+     string tmp=Path.GetFullPath(Path.Combine(stage,n));
+     page=page.Replace(new Uri(prod).AbsoluteUri,new Uri(tmp).AbsoluteUri);
+    }
+    File.WriteAllText(location,page,Encoding.UTF8);
+   }
+#endif
    core.Navigate(new Uri(location).AbsoluteUri);
 
   }catch(Exception ex){Fail(ex is WebView2RuntimeNotFoundException?"请先安装 Microsoft Edge WebView2 运行时，再打开软件。\nhttps://developer.microsoft.com/microsoft-edge/webview2/":ex.ToString());}
  }
  void Fail(string text){
+#if VERIFY
+  File.WriteAllText(Path.Combine(storage,"error.txt"),text);
+#else
   MessageBox.Show(this,text,Text,MessageBoxButtons.OK,MessageBoxIcon.Warning);
+#endif
   canClose=true;Close();
  }
  void Folder(string dir){

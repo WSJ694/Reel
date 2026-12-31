@@ -48,7 +48,7 @@ def update_reading():
                 x=catalog.get(uid)
                 line='待核原件'
                 if x:
-                    line={'Koda 灵感':'灵感库','MotionFace':'场景构图','E 盘源码':'源码库'}.get(x['g'],x['g'])+' / '+x['t']+' · '+x['s']
+                    line=('灵感库' if x['g']=='Koda 灵感' else x['g'])+' / '+x['t']+' · '+x['s']
                     if x.get('userFile'):line+='　'+x['d']
                     else:
                         local=next((str(ROOT/l) for _,l in x['links'] if not l.startswith('https://')),None)
@@ -76,7 +76,7 @@ def take(info,folder):
     path=Path(folder).resolve()
     if not path.is_dir() or path.is_relative_to(ROOT) or path.is_relative_to(DATA) or path.is_relative_to(HOME):
         raise ValueError('请选择工作台和素材库以外的工作文件夹。')
-    label={'Koda 灵感':'灵感库','MotionFace':'场景构图','E 盘源码':'源码库'}.get(group,group)
+    label='灵感库' if group=='Koda 灵感' else group
     name=re.sub(r'[^\w.-]','-',label+'-'+ident).strip('. ')[:86]
     if not name:raise ValueError('条目无有效名称。')
     dest=path/name
@@ -86,7 +86,20 @@ def take(info,folder):
     if dest.exists():raise ValueError('目标已存在，未覆盖。')
     with tempfile.TemporaryDirectory(prefix='.workspace-',dir=path) as td:
         temp=Path(td)/'item'
-        clone(ROOT/row['take'],temp)
+        if row.get('independent'):clone(ROOT/row['take'],temp)
+        elif group in ('Koda 灵感','效果与转场','MotionFace'):
+            action={'Koda 灵感':'koda','效果与转场':'fx','MotionFace':'mf'}[group]
+            call=[sys.executable,'-B','-X','utf8',str(WEB/'scripts/studio.py'),action,ident,'--out',str(temp)]
+            run=subprocess.run(call,capture_output=True,encoding='utf8',errors='replace',cwd=WEB,timeout=40,creationflags=0x08000000)
+            if run.returncode!=0 or not temp.is_dir():
+                raise ValueError('未能取用，请核对完整安装。'+(run.stderr or run.stdout)[-160:])
+        elif group=='E 盘源码':
+            src=ROOT/row['take']
+            if not src.resolve().is_relative_to(ROOT) or src.suffix.lower()!='.zip' or not src.is_file():raise ValueError('原包缺失。')
+            temp.mkdir();shutil.copy2(src,temp/src.name)
+        elif group=='配套技能':
+            clone(ROOT/row['take'],temp)
+        else:raise ValueError('当前条目请使用原件。')
         (temp/'工作台来源.txt').write_text(label+'  '+ident+'  '+row['t']+'\n'+row['s']+'\n'+row.get('d','')[:700]+'\n仅取用本地副本。使用前请核对代码、字体与音画素材许可及第三方运行依赖。',encoding='utf-8-sig')
         temp.rename(dest)
     return str(dest)

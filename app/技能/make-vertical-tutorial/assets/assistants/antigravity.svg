@@ -1,1 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#0a7552"/><text x="24" y="33" font-size="26" text-anchor="middle" fill="white" font-family="Segoe UI, sans-serif" font-weight="700">A</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="Reel · 空间模块">
+ <title>Reel · 空间模块</title>
+ <defs><linearGradient id="face" x1="0" y1="0" x2=".36" y2="1"><stop stop-color="#ffd55e"/><stop offset="1" stop-color="#ffb820"/></linearGradient></defs>
+ <rect width="96" height="96" rx="25" fill="url(#face)"/>
+ <path d="m48 14 31 17-31 17-31-17Z" fill="#1f2324"/>
+ <path d="m17 37 28 16v29L17 65Z" fill="#242528"/>
+ <path d="m51 53 28-16v28L51 82Z" fill="#fff7dc"/>
+ <path d="m65 50 7-4v10l-7 4Z" fill="#302e25"/>
+</svg>

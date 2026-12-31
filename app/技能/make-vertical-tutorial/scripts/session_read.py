@@ -34,7 +34,7 @@ def selected_materials():
             status='正文指定' if accept else '待核，不参与指定'
             if accept:count+=1
             family=uid.partition('|')[0]
-            family={'Koda 灵感':'灵感库','MotionFace':'场景构图','E 盘源码':'源码库'}.get(family,family)
+            if family=='Koda 灵感':family='灵感库'
             items.append(value(branch)+' ['+str(position)+'] '+value(x.get('t') or '原件或索引待核')+
                          ' · '+value(family)+' · '+value(uid)+' · '+status)
     if any(r.get('draft')==current for r in st.records().values()):
@@ -64,7 +64,7 @@ def collect():
     items=[x for x in json.loads(idx.removeprefix('window.STUDIO=').rstrip().removesuffix(';'))['items'] if x['g']=='制作要求']
     missing={x['id'] for x in items if x['s']=='操作手册'}-names
     if missing:raise SystemExit('工作台缺少手册，请核对 '+', '.join(sorted(missing)))
-    note='使用社区版内的原文及本机当前选材'
+    note='使用分享版内的原文及本机当前选材'
     if len(items)!=total:note+='，总览目录有变动，以本次原件为准'
     import video_memory
     active=video_memory.live(video_memory.snapshot())

@@ -3,7 +3,7 @@ const $=s=>document.querySelector(s),all=STUDIO.items,doc=$('#panel'),home='工�
 const paths={home:'M3 10l9-7 9 7v11h-6v-7H9v7H3z',book:'M12 6Q6 2 2 5v15q5-3 10 0 5-3 10 0V5q-5-3-10 1v14',heart:'M12 21 3.8 13C-2 6 6 0 12 6 18 0 26 6 20.2 13Z',stack:'m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',fx:'m11 2 2.6 7L21 12l-7.4 2.6L11 22l-2.6-7.4L1 12l7.4-3zM19 2v5m-2.5-2.5h5',mf:'M5 20V5l7 8 7-8v15',code:'m7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18',film:'M3 3h18v18H3ZM7 3v18M17 3v18M3 9h4m10 0h4M3 15h4m10 0h4',lesson:'M3 4h18v13H3zM9 21l3-4 3 4M10 8l5 2.5-5 2.5z',type:'M4 8V4h16v4M12 4v16m-4 0h8',tool:'M2 6h20M2 12h20M2 18h20M8 4v4m8 2v4m-9 2v4',box:'M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10',arr:'M5 12h14m-6-6 6 6-6 6',next:'m9 6 6 6-6 6',search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6',close:'m5 5 14 14M5 19 19 5',copy:'M9 9h12v12H9zM4 16H3V3h13v1',grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',list:'M3 5h18M3 12h18M3 19h18',anchor:'M15 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM12 8v13M3 13q1 8 9 8t9-8M8 11h8',clock:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM12 6v6l4 2',ratio:'M5 19 19 5M9 6a3 3 0 1 1-6 0 3 3 0 1 1 6 0zm12 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z',send:'M6 18 18 6M7 6h11v11'};
 Object.assign(paths,{edit:'m14 5 5 5m-16 11 5-1 13-13-5-5L3 15z',plus:'M12 5v14M5 12h14',fold:'M4 10V4h6M14 4h6v6M4 14v6h6M20 14v6h-6',unfold:'M10 4v6H4M14 4v6h6M4 14h6v6M20 14h-6v6',export:'M12 3v12M7 10l5 5 5-5M4 15v5h16v-5',columns:'M3 4h8v16H3zm10 0h8v16h-8z',fx:'M3 5h18M3 12h18M3 19h18M7 2v6m10 1v6M9 16v6',home:'M3 5h18v14H3ZM9 5v14M9 12h12'});
 const icon=(i,w=19)=>'<svg width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[i]+'"/></svg>';
-const names=['工作台','制作要求','长期记忆','禁止做','我的收藏',...groups,'参考片','教学片','字效','原件与工具','配套技能'],keys=['home','book','memory','ban','heart','stack','fx','mf','code','film','lesson','type','box','tool'],glyph=g=>keys[names.indexOf(g)]||'stack',display=g=>!FrameDesk.local&&groups.includes(g)?['灵感海报','效果对比','场景构图','矢量图形'][groups.indexOf(g)]:({'Koda 灵感':'灵感库','E 盘源码':'源码库','MotionFace':'场景构图','参考片':'镜头参考','教学片':'制作方法课','字效':'文字动效'})[g]||g;
+const names=['工作台','制作要求','长期记忆','禁止做','我的收藏',...groups,'参考片','教学片','字效','原件与工具','配套技能'],keys=['home','book','memory','ban','heart','stack','fx','mf','code','film','lesson','type','box','tool'],glyph=g=>keys[names.indexOf(g)]||'stack',display=g=>!FrameDesk.local&&groups.includes(g)?['灵感海报','效果对比','场景构图','矢量图形'][groups.indexOf(g)]:({'Koda 灵感':'灵感库','E 盘源码':'E 盘源码库','参考片':'桌面参考片','教学片':'制作方法课','字效':'文字动效'})[g]||g;
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),load=k=>{try{return JSON.parse(localStorage.getItem(k)||'[]')}catch{return []}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 let family='';let fav=new Set(load('studio.favs')),recent=load('studio.history'),active=home,filter='',org='',query='',tab=0,list=load('studio.large').length>0,shown,prev=home,opener;
 const tag=x=>categories[x.cat]||x.cat||x.g,by=(g,id)=>all.find(x=>x.g===g&&x.id===id),rule=id=>by('制作要求',id)?.i,items=g=>g==='我的收藏'?all.filter(x=>fav.has(x.uid)&&isActive(x)):all.filter(x=>x.g===g&&!x.ruleCard);
@@ -27,7 +27,6 @@ for(const x of all){
   x.links=(x.links||[]).map(([k,u])=>[k,reelLink(u)]);
   if(x.video)x.video=reelLink(x.video);
   if(x.img)x.img=reelLink(x.img);
-  if(x.motion)x.motion=reelLink(x.motion);
   if(x.cmd){
    const root=window.__fdInit.root.replaceAll('\\','/').replaceAll("'","''");
    x.cmd=x.cmd.replace(/"(\{ROOT\}[^"]+)"/g,(_,s)=>"'"+s.replace('{ROOT}',()=>root)+"'");
@@ -245,7 +244,6 @@ all.push(...FrameDesk.files);
 all.forEach((x,i)=>{x.i=i;x.uid=(x.memory?memoGroup:x.g)+'|'+x.id;x.txt=[x.t,x.id,x.g,x.key,x.s,tag(x),x.d].join(' ').toLowerCase()});
 const needsCutReview=x=>x.g===groups[0]&&/硬切|跳切/.test(x.d||'');
 const resourceHints=x=>{
- if(x.motion)return ['悬停可预览。取用副本后打开 motion.svg 即可改动颜色、时长和路径。'];
  if(x.independent)return ['原版记录 · '+x.originalState+'。取用副本包含可编辑组件和使用说明。','自编部分要计入占比，原片、原仓和模板授权分别核实。'];
  if(x.sample)return ['这是内置的原创构图示例，未包含第三方模板或工程。'];
  if(x.userFile)return ['仅引用本机原件。移动文件后请重新导入。'];
@@ -283,7 +281,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelec
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('.folder'))closeMenus()});
 function dashboard(){return '<section id="thoughtMap">'+deskTree.treeHTML()+'</section>'+shelfHtml()}
 function shelfHtml(){
- const library=items(groups[0]);
+ const pick=['g01-ink-scroll-title','g02-double-exposure-portrait','p67-savings-logo-orbit','b01-headline-card','p64-hud-loop-ring','p66-data-morph-sketch','b07-icon-caption','p04-syllable-slam','f13-pixel-hud-lyric-mv'].map(id=>by(groups[0],id)).filter(Boolean);
+ const front=new Set(pick.map(x=>x.id));const library=!FrameDesk.local?all.filter(x=>x.sample):[...pick,...items(groups[0]).filter(x=>!front.has(x.id))];
  const cards=tab===3?deskTree.candidates():tab===1?recent.map(k=>all.find(x=>x.uid===k&&isActive(x))).filter(Boolean):tab===2?items('我的收藏'):library;
  return '<div class="shelf-heading"><div class="shelf-tabs">'+[FrameDesk.local?'本地模板':'内置示例','最近查看','我的收藏','本人指定'].map((v,i)=>'<button data-tab="'+i+'" aria-pressed="'+(tab===i)+'">'+v+'</button>').join('')+'</div><span class="shelf-total">'+cards.length+' 项</span></div>'+(tab===3?'<section class="pickAlbum" aria-label="本人指定的正文素材"><div id="pickedGroups" hidden></div><p class="picksEmpty" hidden>还没有指定素材。把卡片拖到思路树，或让 AI 自动选择。</p></section>':catalog(cards));
 }
@@ -298,7 +297,7 @@ const textClean=s=>String(s||'').replace(/https?:\/\/\S+/g,'').replace(/\[([^\]]
 const clock=n=>Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0');
 const poster=x=>x.img||(mediaData[x.uid]?.poster?mediaPath(mediaData[x.uid].poster):'');
 const titleFor=x=>textClean(x.t);
-const sampleLabel=x=>x.motion?'SVG 动效':x.independent?'原片对照':x.sample?'内置示例':x.g==='字效'?'字效演示':special(x)?(special(x).objects?'三维控制示意':'本地替代组件'):x.video?(x.g==='Koda 灵感'&&x.origin!=='原库配方'?'原库预览':x.g==='参考片'?'参考片段':'静音预览'):x.g===groups[1]?({compare:'测试图层对比',wave:'信号波形对比',control:'参数示意'}[fxSamples[x.id]?.kind]||'参数说明'):x.img?'查看原图':'内容提要';
+const sampleLabel=x=>x.independent?'原片对照':x.sample?'内置示例':x.g==='字效'?'字效演示':special(x)?(special(x).objects?'三维控制示意':'本地替代组件'):x.video?(x.g==='Koda 灵感'&&x.origin!=='原库配方'?'原库预览':x.g==='参考片'?'参考片段':'静音预览'):x.g===groups[1]?({compare:'测试图层对比',wave:'信号波形对比',control:'参数示意'}[fxSamples[x.id]?.kind]||'参数说明'):x.img?'查看原图':'内容提要';
 function paper(x,detail=false){
  if(x.memory)return memoCard(x,detail);
  const t=titleFor(x),d=textClean(x.d),code=x.g==='配套技能',ix=x.i%6;
@@ -334,7 +333,7 @@ function catalog(arr){
  const m=mediaData[x.uid],duration=m?.duration>0?clock(m.duration):'',ft=x.g===groups[1]?x.family:special(x)?'本地组件':x.g==='Koda 灵感'?tag(x):x.g;
  const posterLabel=x.independent?(x.independent>=71?'动作样稿':'独立实现'):needsCutReview(x)?'复查转场':x.g===groups[3]&&x.s==='仅参考片'?'仅参考片':'';
  const label=posterLabel?'<span class="corner">'+esc(posterLabel)+'</span>':'';
- const meta=x.g===groups[1]?x.origin+' · '+x.family:(x.g==='Koda 灵感'?x.origin+' · '+tag(x):x.g==='制作要求'?(x.s==='操作手册'?x.id:'条目 '+x.id)+' · '+x.d.length+' 字':x.g==='配套技能'?x.id:x.g==='参考片'&&x.video?clock(x.at||0)+' 起 · '+x.s:x.s);
+ const meta=x.g===groups[1]?x.origin+' · '+x.family:(x.g==='Koda 灵感'?x.origin+' · '+tag(x):x.g==='制作要求'?(x.s==='操作手册'?x.id:'条目 '+x.id)+' · '+x.d.length+' 字':x.g==='配套技能'?x.id:x.g==='参考片'?clock(x.at||0)+' 起 · '+x.s:x.s);
  const mInfo=x.memory?'<span class="info"><span class="memo-caption"><span class="mstate" data-status="'+esc(x.s)+'">'+esc(stateName(x.memory))+'</span><small>'+esc(x.memory.应用)+' · '+esc(x.memory.更新.slice(0,10))+' · v'+x.memory.版本+'</small></span>'+'<span class="mem-summary"><b>'+(x.ruleCard?'正确做法':x.memory.做法?'怎么改':'待处理')+'</b>'+esc(x.memory.做法||x.memory.问题)+'</span></span>':'';
  return '<article class="card'+(x.memory?' memory-card':'')+'" data-i="'+x.i+'"><button class="open" data-open="'+x.i+'" aria-label="'+esc(x.t)+'，'+sampleLabel(x)+'"><span class="pic">'+still(x)+label+(duration?'<time>'+duration+'</time>':'')+'<span class="peek"></span></span>'+(mInfo||'<span class="info"><strong>'+esc(x.t)+'</strong><span class="meta">'+esc(meta)+'</span></span>')+'</button>'+heart(x)+'</article>'
  }).join(''):'<section class="empty shelfEmpty">'+icon(active==='我的收藏'?'heart':'search',36)+'<h3>'+(active==='我的收藏'&&!filter?'还没有收藏':'没有匹配的条目')+'</h3><p>'+(active==='我的收藏'&&!filter?'把喜欢的素材点亮爱心，就能在这里找到它。':'试试更短的关键词，或换一组筛选条件。')+'</p><button class="ghost" data-go="Koda 灵感">浏览本地模板 '+icon('arr',15)+'</button></section>')+'</section>'
@@ -411,7 +410,6 @@ function startPreview(card,instant=false){
     }
     ready(f.kind);return
    }
-   if(x.motion){const m=new Image();m.alt='';m.onload=()=>ready('svg');m.onerror=fallback;m.src=x.motion;peek.replaceChildren(m);return}
    if(x.img){peek.innerHTML='<img class="still-full" src="'+esc(x.img)+'" alt="">'+badge();ready('image');return}
    fallback()
   }catch(e){console.warn('预览',x.id,e.message);fallback()}
@@ -520,13 +518,13 @@ function renderPage(){
  const showCounts=!query&&[groups[2],groups[3]].includes(active);
  const chip=v=>'<button class="'+(filter===v?'active':'')+'" data-filter="'+esc(v)+'">'+esc(categories[v]||display(v)||'全部')+(showCounts?' '+base.filter(x=>!v||cat(x)===v).length:'')+'</button>';
  const opts=(a,id,s,def)=>'<select id="'+id+'" aria-label="'+def+'"><option value="">'+def+'</option>'+a.map(v=>'<option value="'+esc(v)+'" '+(s===v?'selected':'')+'>'+esc(categories[v]||v)+'</option>').join('')+'</select>';
- const brief={'Koda 灵感':'从颜色、字体与构图出发，选一个能说清问题的镜头。','效果与转场':'沿画面中的线条、形状和位置衔接。','制作要求':'社区版工作流程，按当前任务核对。','参考片':'在运动小样中观察视觉锚点。','教学片':'几个可以直接上手的小练习。','MotionFace':'观察前景、层次和节奏。','E 盘源码':'可编辑的 SVG 源文件。'};
+ const brief={'Koda 灵感':'「复查转场」按说明中的硬切或跳切字样筛选，仍需看片确认。','效果与转场':'按用途选用，来源分原库导出与本地独立实现。','制作要求':'从画幅确认、视觉锚点到交付验收，按条查看当前规则。','参考片':FrameDesk.owner?'按时码回看动作与剪点。':'47 份拆解笔记，含动作、转场、声音和讲解。原片另备。','E 盘源码':'273 份原包、7 个独立组件和 2 个动作样稿。悬停看原片，点开看组件。','教学片':FrameDesk.owner?'点开后选择时间段，回看七条课程和 MotionFace 补充课。':'7 节方法课与 MotionFace 补充课，保留时码和笔记。','MotionFace':'47 个原工程入口和 63 个独立组件。悬停看原片，点开可对照。'};
  page.innerHTML='<div class="hrow"><div><h1>'+(query?'搜索结果':active==='制作要求'&&ruleView?'制作要求 · 规则速查':display(active))+'</h1><p class="lead">共 '+a.length+' 项　'+(query?'全库匹配 “'+esc(query)+'”':active==='制作要求'&&ruleView?'按适用范围查找制作标准和执行方法。':active==='我的素材'?'原文件保留在原位置。可拖入“实录与素材”指定给正文。':(!FrameDesk.local&&groups.includes(active)?'内置示例，悬停预览或拖到思路树。':brief[active]||''))+'</p></div>'+(active==='制作要求'&&!query&&ruleCards().length?'<button class="primary" data-rule="'+(ruleView?'0':'1')+'">'+(ruleView?'返回全部制作要求':'规则速查 · '+ruleCards().length)+'</button>':'')+'<div class="seg density">'+['grid','columns'].map((k,i)=>'<button title="'+['标准卡片','大卡片'][i]+'" class="'+(!!i===list?'active':'')+'" data-view="'+i+'">'+icon(k,16)+['标准卡片','大卡片'][i]+'</button>').join('')+'</div></div><div class="bar"><div class="filters">'+(cats.length>10?opts(cats,'kind',filter,'全部分类'):chip('')+cats.map(chip).join(''))+'</div>'+'<div class="filters">'+(active===groups[1]?opts([...new Set(base.filter(x=>!filter||x.cat===filter).map(x=>x.family))],'family',family,'按用途筛选'):'')+(FrameDesk.local&&active===groups[0]?'<button data-reviewcut aria-pressed="'+cutOnly+'" class="cut-filter '+(cutOnly?'active':'')+'" title="说明提到硬切或跳切，需回看实际画面">复查转场 '+base.filter(x=>needsCutReview(x)&&(!filter||cat(x)===filter)&&(!org||x.origin===org)).length+'</button>':'')+(orig.length>1&&!query?opts(orig,'origin',org,'全部来源'):'')+'</div>'+'</div>'+catalog(a,list);
 }
 function body(x){
  const text=esc(x.d).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/^#{1,4} (.+)$/gm,'<h3>$1</h3>');
  if(x.g==='教学片')return text.replace(/^([\d.]+) – ([\d.]+) 秒/gm,'<button data-at="$1">$1 – $2 秒</button>');
- if(x.g==='参考片'&&x.video)return '<button data-at="'+(Number(x.at)||0)+'">回到参考动作</button><br>'+text;
+ if(x.g==='参考片')return '<button data-at="'+(Number(x.at)||0)+'">回到参考动作</button><br>'+text;
  return text
 }
 function details(i){
@@ -538,7 +536,7 @@ function details(i){
   $('#inside').innerHTML='<h2>'+esc(x.t)+'</h2>'+memoryDetails(x);
   if(!doc.open){opener=document.activeElement;doc.showModal()}doc.scrollTop=0;return
  }
- const src=x.video?'<video controls playsinline preload="metadata" '+(x.img?'poster="'+esc(x.img)+'"':'')+' src="'+esc(x.video)+'"></video>':x.img?'<img class="preview" alt="本地参考图" src="'+esc(x.motion||x.img)+'">':(x.g===groups[1]||x.g==='字效'||special(x))?'<div class="gallery inlinePreview"><article class="card" data-i="'+x.i+'"><span class="pic">'+still(x)+'<span class="peek"></span></span></article></div>':'';
+ const src=x.video?'<video controls playsinline preload="metadata" '+(x.img?'poster="'+esc(x.img)+'"':'')+' src="'+esc(x.video)+'"></video>':x.img?'<img class="preview" alt="本地参考图" src="'+esc(x.img)+'">':(x.g===groups[1]||x.g==='字效'||special(x))?'<div class="gallery inlinePreview"><article class="card" data-i="'+x.i+'"><span class="pic">'+still(x)+'<span class="peek"></span></span></article></div>':'';
  const hints=resourceHints(x),note=hints.length?'<div class="resource-notes">'+hints.map(v=>'<p>'+esc(v)+'</p>').join('')+'</div>':'';
  let cmd=x.cmd||'';
  if(cmd&&(x.g==='Koda 灵感'||x.g==='效果与转场'))cmd=cmd.replace(/ --params$/,'')+' --out ".\\'+x.id.replace(/[^\w.-]/g,'-')+'"';

@@ -1,0 +1,198 @@
+{
+  "duration": 14.4,
+  "size": [
+    1280,
+    720
+  ],
+  "fps": 25,
+  "scenes": [
+    {
+      "kind": "hook",
+      "start": 0,
+      "end": 3.76,
+      "title": [
+        "一张表",
+        "三份成品"
+      ],
+      "input": "销售明细.xlsx",
+      "rows": [
+        "订单号　　　　地区　　　　销售额",
+        "XS029　　　 华东　　　　6,600",
+        "XS030　　　 华南　　　　3,600"
+      ],
+      "button": "交给 AI",
+      "images": [
+        "chart.png",
+        "east.png",
+        "report.png",
+        "slides.png"
+      ],
+      "action": "点一下华东",
+      "choices": [
+        "全国",
+        "华东"
+      ],
+      "label": "华东销售额",
+      "result": "¥52,800",
+      "question": [
+        "你用过",
+        "几个？"
+      ],
+      "tag": "示例数据",
+      "frames": [
+        "move/f-00.jpg",
+        "move/f-01.jpg",
+        "move/f-02.jpg",
+        "move/f-03.jpg",
+        "move/f-04.jpg",
+        "move/f-05.jpg",
+        "move/f-06.jpg",
+        "move/f-07.jpg",
+        "move/f-08.jpg",
+        "move/f-09.jpg",
+        "move/f-10.jpg",
+        "move/f-11.jpg",
+        "move/f-12.jpg",
+        "move/f-13.jpg",
+        "move/f-14.jpg",
+        "move/f-15.jpg",
+        "move/f-16.jpg",
+        "move/f-17.jpg",
+        "move/f-18.jpg",
+        "move/f-19.jpg",
+        "move/f-20.jpg"
+      ]
+    },
+    {
+      "kind": "prompt",
+      "start": 3.76,
+      "end": 7.08,
+      "app": "制作看板",
+      "lines": [
+        "帮我做个能按地区筛选的",
+        "销售看板。"
+      ],
+      "input": "销售明细.xlsx",
+      "art": "chart.png",
+      "icon": 4,
+      "typing": 2.22,
+      "number": "01",
+      "title": "准备销售表",
+      "tag": "输入示意"
+    },
+    {
+      "kind": "demo",
+      "start": 7.08,
+      "end": 11.47,
+      "number": "02",
+      "title": "按地区查看销售额",
+      "tag": "示例数据",
+      "file": "chart.png",
+      "click": 1.68,
+      "target": [
+        0.40909,
+        0.085
+      ],
+      "ring": [
+        0.115,
+        0.142
+      ],
+      "highlight": [
+        0.044,
+        0.431,
+        0.3
+      ],
+      "zoom": 1,
+      "result": "+20%",
+      "label": "华东较上周",
+      "frames": [
+        "move/f-00.jpg",
+        "move/f-01.jpg",
+        "move/f-02.jpg",
+        "move/f-03.jpg",
+        "move/f-04.jpg",
+        "move/f-05.jpg",
+        "move/f-06.jpg",
+        "move/f-07.jpg",
+        "move/f-08.jpg",
+        "move/f-09.jpg",
+        "move/f-10.jpg",
+        "move/f-11.jpg",
+        "move/f-12.jpg",
+        "move/f-13.jpg",
+        "move/f-14.jpg",
+        "move/f-15.jpg",
+        "move/f-16.jpg",
+        "move/f-17.jpg",
+        "move/f-18.jpg",
+        "move/f-19.jpg",
+        "move/f-20.jpg"
+      ]
+    },
+    {
+      "kind": "recap",
+      "start": 11.47,
+      "end": 14.4,
+      "title": "一张表，三份成品",
+      "rows": [
+        [
+          "销售看板",
+          "筛选地区",
+          4
+        ],
+        [
+          "销售周报",
+          "保留数字",
+          5
+        ],
+        [
+          "汇报 PPT",
+          "可改标题",
+          6
+        ]
+      ]
+    }
+  ],
+  "captions": [
+    [
+      0,
+      1.32,
+      "一张销售表能做什么？"
+    ],
+    [
+      1.32,
+      2.56,
+      "点一下华东"
+    ],
+    [
+      2.56,
+      3.76,
+      "看板、周报、PPT"
+    ],
+    [
+      3.76,
+      5.15,
+      "选好销售明细"
+    ],
+    [
+      5.15,
+      7.08,
+      "告诉它你要按地区筛选"
+    ],
+    [
+      7.08,
+      8.76,
+      "全国销售额是 128,600 元"
+    ],
+    [
+      8.76,
+      11.47,
+      "选华东，变成 52,800 元"
+    ],
+    [
+      11.47,
+      14.4,
+      "三份文件用的是同一组数据"
+    ]
+  ]
+}

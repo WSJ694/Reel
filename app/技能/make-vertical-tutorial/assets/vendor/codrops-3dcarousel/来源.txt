@@ -1,0 +1,4 @@
+Codrops · 3DCarousel
+https://github.com/codrops/3DCarousel/tree/6b4ecd8d8609f170da38f7067767486fb70180ed
+https://tympanus.net/codrops/2025/05/07/on-scroll-3d-carousel/
+取 js/index.js 中 getCarouselCellTransforms 函数，见 assets/film.js。其余使用工作台本机素材、滚动、拖拽、预览与打开详情逻辑。未分发原演示图片、字体和 GSAP 插件。

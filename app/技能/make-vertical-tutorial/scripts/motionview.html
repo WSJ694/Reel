@@ -1,0 +1,57 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><title>动效实测 · 逐帧回看</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{font:15px/1.6 "Microsoft YaHei",sans-serif;background:#111517;color:#f2f0e9;margin:0}main{padding:3vh 4vw;max-width:1620px;margin:auto}header,.row,nav{display:flex;gap:.65em;flex-wrap:wrap;align-items:center}header{justify-content:space-between;margin-bottom:2vh}small,label{color:#bac5c7}h1{font-size:clamp(18px,2.2vw,34px);margin:0}h2{font-size:18px;margin:0 0 4px}article{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:3vw}video{width:100%;object-fit:contain;max-height:72vh;display:block;border-radius:8px;background:#080a0b}input{accent-color:#f9b686}input[type=range]{width:100%;margin:1.5em 0}button,select{border:1px solid #465252;background:#1a2124;color:#e7ebe8;font:inherit;cursor:pointer;padding:.35em .7em;border-radius:7px}button.on,button:hover,#go{color:#082821;background:#9ae1c9}code{font-family:Consolas,monospace;font-size:18px;color:#ffd0ae}#title{max-width:65%;overflow-wrap:anywhere}#list{max-height:26vh;overflow:auto;padding-right:4px}.graph{position:relative;margin:.3em 0 .9em}svg{width:100%;height:23vh;display:block;cursor:crosshair;border-bottom:1px solid #465252}#status{color:#f9b686}#warn{color:#ffceaa}#caption{justify-content:space-between}.note{margin-top:1.3em;font-size:13px;color:#9eb4b4}a{color:#99e1cc}p{margin:.65em 0}footer{border-top:1px solid #374448;padding-top:1em;margin-top:1.6em}@media(max-width:920px){article{grid-template-columns:1fr}video{max-height:47vh}svg{height:160px}#title{max-width:100%}#list{max-height:15vh}}
+</style><main><header><h1 id="title"></h1><small id="tech"></small></header>
+<article><section><video id="v" playsinline preload="auto"></video>
+<input id="range" type="range" aria-label="定位帧" min="0" step="1" value="0"><div class="row"><button id="go">播放</button><button id="prev">上一帧</button><button id="next">下一帧</button><select id="speed" aria-label="播放速度"><option value="1">原速</option><option value=".5">半速</option><option value=".25">四分之一速</option></select><label><input id="mute" type="checkbox">静音</label><code id="frame"></code></div><p id="status"></p></section>
+<section><h2>按动作回看</h2><nav id="list"></nav><p id="why"></p>
+<div class="graph"><svg id="chart" viewBox="0 0 540 188" preserveAspectRatio="none" aria-label="速度变化，点击定位"></svg><div id="caption" class="row"><small id="start"></small><small id="now"></small><small id="end"></small></div></div>
+<p id="peak"></p><div class="row"><button id="lead">起步</button><button id="fast">最快</button><button id="brake">落点</button><button id="part">看前后交接</button><label><input id="loop" type="checkbox">循环这一段</label></div><p id="warn"></p><small>按左右方向键逐帧检查。点击曲线切换时刻，重点看画面中真实的遮挡、重心和声音。</small></section></article>
+<footer><small>横轴是此段帧号，纵轴是该控制量的每秒变化量。相邻帧的速度记在后一个帧号。各轨道单独缩放，首帧没有段内前值。窗口刷新和视频解码会影响实时预览。图线不能判断审美和衔接质量。　<a id="file">单独打开视频 ↗</a></small></footer></main>
+<script>
+const d=__DATA__,el=id=>document.getElementById(id),v=el('v'),r=el('range'),rate=d.rate,last=d.n-1;
+let q,low,high,stop=last,from=0,part=false,raf=0,epoch=0,active=false;
+const sec=f=>(f/rate).toFixed(3)+' 秒';
+const fmt=x=>Number(x.toPrecision(4)).toString();
+el('file').href=d.clip;v.src=d.clip;r.max=last;el('tech').textContent=d.n+' 帧　/　每秒 '+rate.toFixed(3).replace(/\.?0+$/,'')+' 帧　/　'+d.tracks.length+' 条曲线';el('title').textContent=d.title;
+function paint(f){
+ r.value=Math.max(0,Math.min(f,last));el('frame').textContent='F'+r.value+' · '+sec(+r.value);
+ if(!q)return;
+ const mark=el('marker'),inside=f>=low&&f<=high;
+ mark.style.visibility=inside?'visible':'hidden';mark.setAttribute('transform','translate('+540*(f-low)/(high-low)+' 0)');
+ el('now').textContent=!inside?'已离开该段':f===low?'起点':fmt(q.speed[f-low-1])+' '+q.单位;
+}
+function pause(){epoch++;active=false;cancelAnimationFrame(raf);v.pause();el('go').textContent='播放'}
+function seek(f){pause();f=Math.max(0,Math.min(last,f));v.currentTime=(f+.01)/rate;paint(f)}
+function play(a,b,segment){
+ seek(a);stop=b;from=a;part=segment;active=true;const id=epoch;
+ v.playbackRate=Number(el('speed').value);el('go').textContent='暂停';
+ v.play().catch(e=>{if(id===epoch){pause();el('status').textContent='当前浏览器无法播放该片，可用本地播放器打开原片。'}})
+ function next(){if(!active||id!==epoch)return;
+ const f=Math.floor(v.currentTime*rate+.0001);
+ if(f>stop||v.ended){if(part&&el('loop').checked)play(from,stop,true);else seek(stop);return}
+ paint(f);raf=requestAnimationFrame(next)}
+ raf=requestAnimationFrame(next)
+}
+function choose(j){
+ q=d.tracks[j];[low,high]=q.区间;
+ [...el('list').children].forEach((b,i)=>b.classList.toggle('on',i===j));
+ el('why').textContent=q.意图;el('start').textContent='F'+low;el('end').textContent='F'+high;
+ const pos=f=>540*(f-low)/(high-low);
+ const points=q.speed.map((s,i)=>pos(i+low+1).toFixed(2)+','+(176-s/q.峰速*158).toFixed(2)).join(' ');
+ el('chart').innerHTML='<path d="M0 18H540 M0 97H540 M0 176H540" stroke="#364449"/><polyline points="'+points+'" fill="none" stroke="#99e1cc" stroke-width="2.5" vector-effect="non-scaling-stroke"/><circle cx="'+pos(q.峰帧)+'" cy="18" r="5" fill="#ffcba5"/><path id="marker" d="M0 1V188" stroke="#ffd4b2" stroke-width="1.5"/>';
+ el('peak').textContent='峰值在第 '+q.峰帧+' 帧，'+sec(q.峰帧)+'。峰速为均速的 '+q.峰均比.toFixed(2)+' 倍。';
+ el('warn').textContent=q.复看.join('。');
+ seek(q.峰帧)
+}
+d.tracks.forEach((t,i)=>{const b=document.createElement('button');b.textContent=t.对象+' · '+sec(t.区间[0]);b.onclick=()=>choose(i);el('list').append(b)});
+el('go').onclick=()=>active?pause():play(+r.value>=last?0:+r.value,last,false);
+el('next').onclick=()=>seek(+r.value+1);el('prev').onclick=()=>seek(+r.value-1);
+el('part').onclick=()=>play(Math.max(0,low-Math.ceil(.28*rate)),Math.min(last,high+Math.ceil(.28*rate)),true);
+el('lead').onclick=()=>seek(low);el('brake').onclick=()=>seek(high);el('fast').onclick=()=>seek(q.峰帧);
+el('speed').onchange=()=>v.playbackRate=Number(el('speed').value);el('mute').onchange=()=>v.muted=el('mute').checked;
+el('chart').onclick=e=>{const box=el('chart').getBoundingClientRect();seek(low+Math.round((high-low)*(e.clientX-box.left)/box.width))};r.oninput=()=>seek(+r.value);
+window.onkeydown=e=>{if(['INPUT','SELECT'].includes(document.activeElement?.tagName))return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();seek(+r.value+(e.key==='ArrowRight'?1:-1))}};
+v.onerror=()=>el('status').textContent='未能读取原片。核实文件路径与浏览器编解码支持。';
+choose(0);
+</script></html>

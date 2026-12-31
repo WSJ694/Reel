@@ -1,37 +1,90 @@
-<p align="center"><img src="docs/mark.png" width="76" alt="Reel"></p>
+<div align="center">
+  <img src="docs/mark.png" width="72" height="72" alt="Reel 应用图标">
+  <h1>Reel</h1>
+  <p><strong>给视频创作者的本地工作台</strong></p>
+  <p>悬停预览动效，把模板拖进思路树，让 AI 助手按你的选材继续制作。</p>
+  <p>
+    <a href="https://github.com/WSJ694/Reel/releases/download/v2.1.4-windows/Install-Reel.exe"><img src="docs/download.svg" width="292" alt="下载 Reel 四库完整版，适用于 Windows x64"></a>
+  </p>
+  <p><a href="https://github.com/WSJ694/Reel/releases/download/v2.1.4-windows/Install-Reel.exe"><strong>Install-Reel.exe</strong></a>　·　Windows 10 / 11　·　完整数据 5.71 GB</p>
+  <p><a href="docs/guide.md">图文教程</a>　 · 　<a href="docs/catalog.md">素材与技能</a>　 · 　<a href="https://github.com/WSJ694/Reel/releases/tag/v2.1.4-windows">更新说明</a>　 · 　<a href="https://github.com/WSJ694/Reel/issues">反馈问题</a></p>
+</div>
 
-# Reel · 视频制作工作台
-
-Reel 把**选材、分镜、制作要求和修改记录**放进一个 Windows 桌面工作台。你可以滑动胶片挑一个动效，拖到思路树上，再让能读取本地文件的 AI 助手核对本期安排。关掉窗口后，素材顺序和分支记录还在本机。
-
-[下载 Windows x64 社区版](https://github.com/WSJ694/Reel/releases/latest/download/Reel-2.1.4-Windows-x64.zip) · [图文教程](docs/guide.md) · [构建与测试](docs/build.md) · [版本说明](https://github.com/WSJ694/Reel/releases)
-
-![Reel 工作台中的思路树和胶片带](docs/workbench.png)
+![Reel 的制作思路树与可拖动胶片带](docs/workbench.png)
 
 ## 第一次打开
 
-1. 在 Windows 10 或 11 的 64 位电脑上下载发行包，完整解压到固定目录，例如 `D:\Apps\Reel`。
-2. 双击 `Reel.exe`。需要 .NET Framework 4.8 和 Microsoft Edge WebView2 运行时。程序包内已带独立 Python。
-3. 鼠标停在胶片上预览。左右拖动可换一张，向上拖到亮起的「四库选例」。等保存提示变绿，点「本人指定」就能找到它。
-4. 要试自己的画面，点「导入素材」，在「我的素材」中把图片或视频拖到「实录与素材」。导入只记录路径，请保留原件。
+1. **安装。** 只下载上方的 `Install-Reel.exe`，选择本地目录，点「下载并打开」。建议预留 13 GB。中断后选原目录即可续传。下次直接打开 `Reel.exe`。
+2. **选镜头。** 在「灵感库」搜索「字幕下小图标」。悬停看动作，拖到亮起的「模板改造」。想改图标和出现时机，点「取用副本」。
+3. **交给助手。** 等到「已存本地」，点「连接助手」。在支持本地文件的客户端开新对话，让它核对这期选材。也可以先不选素材，由 AI 选择。
 
-## 一次选材能解决什么问题
+[跟着截图试一次 →](docs/guide.md)　　[离线安装与文件校验 →](docs/build.md)
 
-假设你要讲解「怎么把一张图做成海报」。你可以把字形动效放进「字体与字幕」，把演示录屏放进「实录与素材」，再挑一个转场放进「视觉锚点」。分支只接受用途相符的内容，便于助手分清哪些素材要用、用在哪里。
+## 四库完整版
 
-| 你要做的事 | 在 Reel 里怎么做 |
-| --- | --- |
-| 找一个起点 | 四库提供 32 个可编辑 SVG 动效，另有 31 个文字动效预览。支持搜索、收藏和取用副本。 |
-| 调整顺序 | 打开「本人指定」，拖动卡片排序或移到其他适用分支。 |
-| 交接给 AI | 点「连接助手」，在支持本地文件的客户端新建对话，先做一次只读核对。 |
-| 回顾修改 | 「制作要求」看标准，「禁止做」看退回稿，「长期记忆」看修正经验。 |
-| 导出思路 | 在思路树上方点「导出笔记」保存 Markdown。 |
+| 在工作台里找 | 内容 |
+| :--- | :--- |
+| [灵感库](docs/catalog-1.md) | **363** 项模板、配方和动效组件 |
+| [效果与转场](docs/catalog-2.md) | **328** 项效果与转场，附可取用参数或实现 |
+| [MotionFace](docs/catalog-3.md) | **110** 项案例，含 47 项整理工程和 63 项独立实现 |
+| [E 盘源码库](docs/catalog-4.md) | **282** 项，含 273 个来源压缩包和 9 个独立实现，任意本地盘均可安装 |
 
-## 使用边界
+**制作要求**　[33 段主文](app/技能/make-vertical-tutorial/references/制作要求全文.md)与 [18 份手册](docs/catalog.md#制作要求)涵盖开场五秒、视觉锚点、模板、三维、口播和交付复核。
 
-社区版内置原创动效小样、可编辑源码、分支规则与配套技能。外部平台的模板、商业字体、第三方课程原片、其他人的历史项目和账号都未随包发布。已有素材可以自行导入。正式剪辑和渲染需另有对应工具。
+**配套技能**　[方木实操动效](app/技能/fangmu-motion/SKILL.md)等 [56 个 Skill 和两套工具](docs/catalog.md#配套技能)，另有 47 份参考片拆解、8 份方法课笔记和 31 项字效。
 
-Reel 可以写入 Codex、DeepSeek Harness、豆包工作、Claude Code 和 Antigravity 对应的本地入口。点击连接后才会改动本机配置。软件会显示本地入口状态，模型能否读取取决于客户端、文件权限和本次对话。客户端可能将读取内容发给相应服务并消耗其额度。可以一直离线使用工作台，不连接任何助手。
+<details>
+<summary><strong>查看选材、拖放和助手界面</strong></summary>
 
-项目与各平台相互独立。详见 [依赖和来源](NOTICE.md)。
+### 在灵感库悬停预览
 
+![带思路树的灵感库](docs/library.png)
+
+### 将模板指定给正文
+
+![把字幕下小图标拖向左侧的模板改造分支](docs/drag.png)
+
+### 连接支持本地文件的客户端
+
+![连接助手的本地检测状态](docs/assist.png)
+
+</details>
+
+<details>
+<summary><strong>安装环境、数据和授权</strong></summary>
+
+- 需要 Windows x64、.NET Framework 4.8 和 [WebView2](https://developer.microsoft.com/microsoft-edge/webview2/)。应用与安装器未签商业证书，可先[核对 SHA-256](docs/build.md)。
+- 自带 Python 和 Node.js。勾选方木依赖会另行获取约 135 MB。Blender、语音工具、第三方账号和部分工程环境按需配置。
+- 个人选材和进度保存在本机。安装包不含原用户的账号、聊天记录、历史项目、私人原片或声纹。接入外部模型前请留意自己的文件名、笔记和使用费用。
+- 请按各条目来源核对代码、字体和音画的使用范围。预览、独立实现与原工程的条件可能不同。详见[来源与依赖](NOTICE.md)。
+
+</details>
+
+<details>
+<summary><strong>从源码安装或参与开发</strong></summary>
+
+下载源码后先完整解压，双击根目录的 `安装完整版.cmd` 可编译安装器并取得同一套四库。Fork 前可阅读[构建与测试](docs/build.md)和[制作总技能](app/技能/make-vertical-tutorial/SKILL.md)。提交问题请附版本、复现步骤和脱敏截图。
+
+</details>
+
+## 支持连接的 AI 助手
+
+<table>
+  <tr>
+    <td align="center" width="132"><a href="docs/guide.md"><img src="app/技能/make-vertical-tutorial/assets/assistants/codex.svg" width="44" height="44" alt="Codex"></a><br>Codex</td>
+    <td align="center" width="132"><a href="docs/guide.md"><img src="app/技能/make-vertical-tutorial/assets/assistants/claude.svg" width="44" height="44" alt="Claude Code"></a><br>Claude Code</td>
+    <td align="center" width="132"><a href="docs/guide.md"><img src="app/技能/make-vertical-tutorial/assets/assistants/deepseek.svg" width="44" height="44" alt="DeepSeek"></a><br>DeepSeek</td>
+    <td align="center" width="132"><a href="docs/guide.md"><img src="app/技能/make-vertical-tutorial/assets/assistants/doubao.svg" width="44" height="44" alt="豆包工作"></a><br>豆包工作</td>
+    <td align="center" width="132"><a href="docs/guide.md"><img src="app/技能/make-vertical-tutorial/assets/assistants/antigravity.svg" width="44" height="44" alt="Antigravity"></a><br>Antigravity</td>
+  </tr>
+</table>
+
+五枚图标由 Reel 绘制，名称仅用于说明对应客户端。请先配置自己的客户端，再[连接本地规则和选材](docs/guide.md)。
+
+## 贡献与致谢
+
+<a href="https://github.com/WSJ694"><img src="https://avatars.githubusercontent.com/u/314543612?s=88&amp;v=4" width="44" height="44" alt="WSJ694 的 GitHub 头像"></a>
+
+[WSJ694](https://github.com/WSJ694) 维护项目，Codex 协助开发与测试。 [查看全部贡献者 →](https://github.com/WSJ694/Reel/graphs/contributors)
+
+感谢 [Three.js](https://github.com/mrdoob/three.js)、[jsMind](https://github.com/hizzgdev/jsmind) 等上游项目。更多来源见[致谢与依赖](NOTICE.md)。

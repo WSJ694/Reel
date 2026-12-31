@@ -1,0 +1,4 @@
+interface:
+  display_name: "视频制作总技能"
+  short_description: "统一检索参考片和四库，按本机规则完成动效、三维、剪辑与独立验收"
+  default_prompt: "用 $make-vertical-tutorial 整理本次视频需求，先完整读取工作台要求与长期记忆，等明确制作指令再确认本期画幅。"

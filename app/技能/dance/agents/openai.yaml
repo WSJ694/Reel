@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dance"
+  short_description: "Make code dance through 2D graphics and 3D worlds"
+  default_prompt: "Use $dance to make a beat-synced 3:4 Vibe Motion film with expressive 2D animation, multiple 3D scenes, and a first-person flight."

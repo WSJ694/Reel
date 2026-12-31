@@ -1,0 +1,1 @@
+﻿灵感库保存原 Flova Koda 资料的来源与作者署名。MotionFace 的案例原页、GitHub 版本与许可线索见资源/特效复刻成果/MotionFace/仓库入口.json。预览、工程和附属媒体需要分别核实授权。请保留原有署名、许可与各条款。Node 见程序/node/LICENSE，Python 见程序/python/LICENSE.txt，React、Three.js、Remotion 及其扩展的声明在资源/特效复刻成果/MotionFace/runtime-deps/node_modules 下对应的 LICENSE 文件。未附带付费软件、服务或商用许可。

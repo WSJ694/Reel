@@ -2,7 +2,7 @@ from pathlib import Path
 import os,json,sys
 S=Path(__file__).resolve().parents[1]
 PACK=S.parents[1]
-STATE=Path(os.getenv('FD_DATA') or Path(os.environ.get('LOCALAPPDATA') or Path.home()/'AppData/Local')/'FrameDesk'/'Community').resolve()
+STATE=Path(os.getenv('FD_DATA') or Path(os.environ.get('LOCALAPPDATA') or Path.home()/'AppData/Local')/'FrameDesk'/'Complete').resolve()
 ASSETS=PACK/'资源'
 KODA=ASSETS/'flova-koda-inspirations'
 E=ASSETS/'特效复刻成果'

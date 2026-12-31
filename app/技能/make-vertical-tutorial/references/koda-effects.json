@@ -1,0 +1,1314 @@
+[
+ {
+  "id": "builtin.brightness@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.saturate@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.blur@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.zoom@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.invert@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.tint@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.tritone@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.posterize@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.threshold@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.fill@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.solid-composite@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.shift-channels@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.exposure@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.levels@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.color-balance-hls@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.black-white@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.channel-mixer@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.brightness-contrast@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.offset@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.mirror@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.twirl@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.bulge@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.polar@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.spherize@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.wave-warp@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.motion-tile@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.mosaic@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.turbulent-displace@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.directional-blur@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.gaussian-blur@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.box-blur@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.sharpen@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.find-edges@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.ramp@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.circle@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.checkerboard@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.grid@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.linear-wipe@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.radial-wipe@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.venetian-blinds@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.drop-shadow@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.radial-blur@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.channel-blur@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.unsharp-mask@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.glow@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.bilateral-blur@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.smart-blur@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.minimax@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.median@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.dust-scratches@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.emboss@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.color-emboss@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.transform@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.corner-pin@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.magnify@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.optics-compensation@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.ripple@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.four-color-gradient@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.ellipse@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.beam@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.strobe@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.noise@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.noise-alpha@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.noise-hls@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.noise-hls-auto@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.scatter@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.fractal-noise@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.turbulent-noise@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.cc-cross-blur@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.cc-radial-blur@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.cc-radial-fast-blur@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.cc-vector-blur@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.camera-lens-blur@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.eyedropper-fill@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.paint-bucket@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.fractal@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.brush-strokes@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.cartoon@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.contour-paint@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.bezier-warp@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.curl-noise@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.cc-block-load@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.cc-threshold@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.median-legacy@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.gaussian-blur-legacy@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.cc-glass@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.cc-plastic@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.cc-mr-smoothie@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.roughen-edges@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.audio-spectrum@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.audio-waveform@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.audio-pulse@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.stereo-mixer@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.high-low-pass@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.bass-treble@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.parametric-eq@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.audio-reverse@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.audio-tone@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.audio-modulator@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.audio-delay@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.audio-flanger@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.audio-reverb@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.audio-gate@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.audio-compressor@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.audio-deesser@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.audio-distortion@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.camera-shake-deblur@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.posterize-time@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.time-difference@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.echo@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.wide-time@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.force-motion-blur@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.time-displacement@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.timewarp@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.pixel-motion-blur@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.color-stabilizer@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.cc-wire-frame-offset@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.rolling-shutter@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.analysis-mask@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.analysis-depth@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.analysis-track@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.photo-filter@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.vibrance@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.hue-saturation@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.color-balance@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.arithmetic@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.gamma-pedestal-gain@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.cc-color-offset@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.cc-toner@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.channel-combiner@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.levels-individual@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.selective-color@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.extract@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.color-key@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.luma-key@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.remove-color-matting@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.linear-color-key@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.leave-color@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.change-color@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.change-to-color@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.cc-kernel@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.unmult@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.refine-hard-matte@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.refine-soft-matte@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.simple-choker@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.matte-choker@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.spill-suppressor@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.auto-levels@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.auto-contrast@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.equalize@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.cineon-converter@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.hdr-compander@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.cc-overbrights@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.hdr-tonemap@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.video-limiter@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.broadcast-colors@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.apply-color-lut@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.arbitrary-map@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.curves@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.color-range@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.cc-color-neutralizer@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.color-difference-key@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.auto-color@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.colorama@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.ocio-color-space@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.ocio-display@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.ocio-look@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.ocio-cdl@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.ocio-file@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.add-grain@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.remove-grain@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.match-grain@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.cc-wire-removal@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.key-cleaner@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.screen-key@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.camera-tracker@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.grow-bounds@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.profile-convert@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.lumetri-basic@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.warp-stabilizer@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.shadow-highlight@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.inner-outer-key@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.shadow-highlight-temporal@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.auto-levels-temporal@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.auto-contrast-temporal@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.auto-color-temporal@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.linear-hdr@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.dissolve@1",
+  "kind": "transition"
+ },
+ {
+  "id": "builtin.push@1",
+  "kind": "transition"
+ },
+ {
+  "id": "builtin.wipe@1",
+  "kind": "transition"
+ },
+ {
+  "id": "builtin.linear-dissolve@1",
+  "kind": "transition"
+ },
+ {
+  "id": "builtin.control-slider@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.control-angle@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.control-point@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.control-point-3d@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.control-color@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.control-checkbox@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.control-dropdown@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.control-layer@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.set-matte@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.gradient-wipe@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.displacement-map@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.blend@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.source-offset@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.adjustment@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.set-channels@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.compound-arithmetic@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.difference-matte@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.calculations@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.cc-composite@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.color-link@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.3d-glasses@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.cc-threshold-rgb@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.cc-vignette@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.cc-lens@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.cc-slant@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.cc-tiler@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.cc-bend-it@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.cc-split@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.cc-split-2@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.cc-bender@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.cc-power-pin@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.cc-smear@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.cc-flo-motion@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.cc-griddler@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.cc-hextile@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.cc-kaleida@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.cc-light-burst@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.cc-light-sweep@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.cc-light-rays@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.compound-blur@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.texturize@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.warp@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.cc-blobbylize@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.cc-burn-film@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.cc-threads@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.cc-page-turn@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.cc-ripple-pulse@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.write-on@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.radio-waves@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.cc-glue-gun@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.vegas@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.cell-pattern@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.lens-flare@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.advanced-lightning@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.stroke@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.scribble@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.legacy-spill-suppressor@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.reduce-interlace-flicker@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.basic-3d@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.cc-repetile@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.lightning@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.mesh-warp@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.liquify@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.smear@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.reshape@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.upscale@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.scale-wipe@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.jaws@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.radial-scale-wipe@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.grid-wipe@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.line-sweep@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.light-wipe@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.iris-wipe@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.image-wipe@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.twister@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.block-dissolve@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.jaws-transition@1",
+  "kind": "transition"
+ },
+ {
+  "id": "builtin.radial-scale-wipe-transition@1",
+  "kind": "transition"
+ },
+ {
+  "id": "builtin.grid-wipe-transition@1",
+  "kind": "transition"
+ },
+ {
+  "id": "builtin.line-sweep-transition@1",
+  "kind": "transition"
+ },
+ {
+  "id": "builtin.light-wipe-transition@1",
+  "kind": "transition"
+ },
+ {
+  "id": "builtin.iris-wipe-transition@1",
+  "kind": "transition"
+ },
+ {
+  "id": "builtin.image-wipe-transition@1",
+  "kind": "transition"
+ },
+ {
+  "id": "builtin.twister-transition@1",
+  "kind": "transition"
+ },
+ {
+  "id": "builtin.block-dissolve-transition@1",
+  "kind": "transition"
+ },
+ {
+  "id": "builtin.glass-wipe-transition@1",
+  "kind": "transition"
+ },
+ {
+  "id": "builtin.warpomatic-transition@1",
+  "kind": "transition"
+ },
+ {
+  "id": "builtin.card-wipe-transition@1",
+  "kind": "transition"
+ },
+ {
+  "id": "builtin.timecode@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.numbers@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.basic-text@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.path-text@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.star-burst@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.scatterize@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.ball-action@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.bubbles@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.drizzle@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.hair@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.rainfall@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.snowfall@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.pixel-polly@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.particle-systems@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.mr-mercury@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.particle-playground@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.foam@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.vr-rotate-sphere@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.vr-sharpen@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.vr-denoise@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.vr-blur@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.vr-glow@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.vr-chromatic-aberration@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.vr-color-gradients@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.vr-plane-to-sphere@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.vr-sphere-to-plane@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.vr-converter@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.vr-fractal-noise@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.vr-digital-glitch@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.aux-channel-extract@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.cryptomatte@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.extractor@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.id-matte@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.identifier@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.depth-field@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.depth-matte@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.fog-3d@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.card-dance@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.caustics@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.wave-world@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.particle-world@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.shatter@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.bevel-alpha@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.bevel-edges@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.radial-shadow@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.cc-sphere@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.cc-cylinder@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.cc-environment@1",
+  "kind": "effect"
+ },
+ {
+  "id": "builtin.cc-spotlight@1",
+  "kind": "effect"
+ }
+]

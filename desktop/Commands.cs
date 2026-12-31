@@ -23,11 +23,15 @@ public partial class DesktopApp {
      string title=(string)note["title"],body=(string)note["text"],dest;
      foreach(char c in Path.GetInvalidFileNameChars())title=title.Replace(c,'-');
      if(title.Length>70)title=title.Substring(0,70);
+#if VERIFY
+     dest=Path.Combine(storage,"测试笔记.md");
+#else
      using(var save=new SaveFileDialog{Filter="Markdown 文档|*.md",FileName=title+"-制作思路.md",DefaultExt="md",Title="导出制作思路",AddExtension=true}){
       if(save.ShowDialog(this)!=DialogResult.OK){answer="null";break;}
       dest=save.FileName;
       if(!String.Equals(Path.GetExtension(dest),".md",StringComparison.OrdinalIgnoreCase))throw new InvalidDataException();
      }
+#endif
      string tmp=dest+"."+Guid.NewGuid().ToString("N")+".tmp";
      try{
       File.WriteAllText(tmp,body,new UTF8Encoding(true));
@@ -37,10 +41,14 @@ public partial class DesktopApp {
     }
     case "take":{
      string folder;
+#if VERIFY
+     folder=Path.Combine(Path.GetDirectoryName(storage),"取用测试");Directory.CreateDirectory(folder);
+#else
      using(var dlg=new FolderBrowserDialog{Description="选择放置副本的工作文件夹，原始文件会保留",ShowNewFolderButton=true}){
       if(dlg.ShowDialog(this)!=DialogResult.OK){answer="null";break;}
       folder=dlg.SelectedPath;
      }
+#endif
      answer=await Send(js.Serialize(new {op="take",data=req["data"],folder=folder}));break;
     }
     case "import":
@@ -56,6 +64,7 @@ public partial class DesktopApp {
     }
     case "workspace":Folder(storage);answer="true";break;
     case "settings":Folder(Path.Combine(bin,"声明"));answer="true";break;
+    case "samples":if(local)Process.Start(new ProcessStartInfo(Path.Combine(Path.GetDirectoryName(bin),"Reel.exe")){UseShellExecute=false});answer="true";break;
     case "flushed":canClose=true;BeginInvoke(new Action(Close));return;
     default:return;
    }
@@ -69,7 +78,11 @@ public partial class DesktopApp {
   e.Cancel=true;if(closing)return;closing=true;
   try{await view.ExecuteScriptAsync("window.FrameDesk&&window.FrameDesk.close()");}catch{}
   await Task.Delay(3450);if(IsDisposed||canClose)return;
+#if VERIFY
+  canClose=true;Close();
+#else
   if(MessageBox.Show(this,"还有操作未确认写入本机文件。关闭后会尝试从本机缓存恢复。仍要关闭吗？",Text,MessageBoxButtons.YesNo,MessageBoxIcon.Warning)==DialogResult.Yes){canClose=true;Close();}
   closing=false;
+#endif
  }
 }
