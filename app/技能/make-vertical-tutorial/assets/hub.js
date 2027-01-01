@@ -570,7 +570,7 @@ function go(g,mode=false,back=false){
 }
 $('#date').textContent='索引日期　'+STUDIO.updated;$('#search span').innerHTML=icon('search');$('#menu').innerHTML=icon('home',18);
 $('#keyHelp').innerHTML='<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M5 9h2m2 0h2m2 0h2m2 0h2M5 12h2m2 0h2m2 0h2m2 0h2M8 15h8"/></svg>';
-$('#q').oninput=e=>{query=e.target.value.trim();active=query?'检索':prev;cutOnly=false;family=filter=org='';render();window.scrollTo(0,0)};
+$('#q').oninput=e=>{query=e.target.value.trim();if(query&&active===home)deskTree.reset();active=query?'检索':prev;cutOnly=false;family=filter=org='';render();window.scrollTo(0,0)};
 document.onchange=e=>{if(e.target.id==='family')family=e.target.value;else if(e.target.id==='kind')filter=e.target.value;else if(e.target.id==='origin')org=e.target.value;else return;render()};
 document.onclick=async e=>{
  const b=e.target.closest('button');if(!b){if(e.target===doc){const box=doc.getBoundingClientRect();if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)doc.close()}if(!e.target.closest('aside'))$('aside').classList.remove('show');return}
@@ -624,8 +624,21 @@ doc.onclose=()=>{endPreview();quitWide();$('#inside').innerHTML='';restoringFocu
 document.addEventListener('keydown',e=>{
  if(doc.open||document.querySelector('dialog[open]')||e.isComposing||e.defaultPrevented)return;
  const writing=e.target.matches('input,textarea,select,[contenteditable=true]');
- if(e.key==='Escape'){if(e.target.id==='q')e.target.blur();if(deskTree.cancel())return;$('aside').classList.remove('show');if(query)go(prev,ruleView);return}
- if((e.key==='/'&&!writing)||(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#q').select()}
+ if(e.key==='Escape'){
+  if(e.target.id==='q')e.target.blur();
+  // 搜索时画布可能已经被卸载。先退出检索，避免浏览器只清掉输入框而结果仍留在页面上。
+  if(query){e.preventDefault();go(prev,ruleView);return}
+  if(deskTree.cancel())return;
+  $('aside').classList.remove('show');return
+ }
+ if((e.key==='/'&&!writing)||(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){
+  e.preventDefault();
+  if(document.querySelector('.work-map.whole')){
+   if(pinBoard.visible())pinBoard.close();
+   deskTree.cancel()
+  }
+  $('#q').select()
+ }
 });
 document.addEventListener('error',e=>{if(e.target.tagName==='IMG'&&e.target.closest('.strip')){e.target.remove();return}if(e.target.tagName==='IMG')e.target.replaceWith(document.createTextNode('本地预览待核'))},true);
 function readRoute(){

@@ -162,7 +162,7 @@ const workShelf=(()=>{
   // 松手时让同一块接收栏就地停靠。折叠、展开与同页重绘都沿用此边。
   const start=rectOf(rail),mark=galleryAnchor(place),list=rail.querySelector('.branches'),scroll=list.scrollTop;
   const view=visibleCards(place.querySelector('.binWall'),mark);
-  settle();autoFold=false;minimized=false;peek=false;
+  settle();pendingWidth=false;autoFold=false;minimized=false;peek=false;
   edge=rail.classList.contains('left')?'left':'';
   place.classList.toggle('onLeft',edge==='left');
   place.classList.remove('compactRail');rail.classList.remove('floating','left');
@@ -189,6 +189,7 @@ const workShelf=(()=>{
 
 
  function makeRoom(){
+  applyWidth();
   const wall=document.querySelector('#page>.gallery');
   if(!wall)return;
   const workspace=document.createElement('div');workspace.className='binWorkspace';
@@ -313,13 +314,19 @@ const workShelf=(()=>{
  }
 
 
- narrow.addEventListener('change',e=>{
-  settle();
-  const place=document.querySelector('.binWorkspace');
-  if(drag||picking||pinBoard.visible()||peek)return;
-  if(!place){if(autoFold||e.matches){autoFold=e.matches;minimized=e.matches}return}
-  if(e.matches&&!minimized){autoFold=true;toggleBin(true,false)}
-  else if(!e.matches&&autoFold){autoFold=false;toggleBin(false,false)}
+ // 手动收起后不因离开素材页或调整窗口而重开。拖动和分支记录结束后再应用最后一次窗口变化。
+ let pendingWidth=false;
+ function applyWidth(){
+  if(!pendingWidth||drag||picking||pinBoard.visible()||peek||transient)return;
+  pendingWidth=false;
+  const small=narrow.matches;
+  if(small===minimized||(!small&&!autoFold))return;
+  autoFold=small;
+  if(document.querySelector('.binWorkspace'))toggleBin(small,false);
+  else minimized=small
+ }
+ narrow.addEventListener('change',()=>{
+  settle();pendingWidth=true;applyWidth()
  });
 
 
@@ -401,6 +408,7 @@ const workShelf=(()=>{
  function cancel(restore=false,entry=null,index=null){
   const from=returnTarget;
   resetPass();returnTarget=null;
+  if(pendingWidth)requestAnimationFrame(applyWidth);
   if(transient)settleGuide(entry&&!deskTree.branchView().locked&&ReelDrop.valid(all[index],entry.key)?entry:null);
   if(restore&&from?.isConnected)from.focus({preventScroll:true})
  }
@@ -524,8 +532,8 @@ const workShelf=(()=>{
   }
   if(!b.closest('.branchBin,.restoreBin')&&!(picking&&b.matches('#workspaceTree .twig'))){if(picking)cancel();return}
   e.stopImmediatePropagation();e.preventDefault();
-  if(b.matches('[data-collapse]')){transient=null;if(picking||drag)cancel();autoFold=false;toggleBin(true);return}
-  if(b.matches('[data-restore]')){if(picking||drag)cancel();autoFold=false;toggleBin(false);return}
+  if(b.matches('[data-collapse]')){pendingWidth=false;transient=null;if(picking||drag)cancel();autoFold=false;toggleBin(true);return}
+  if(b.matches('[data-restore]')){pendingWidth=false;if(picking||drag)cancel();autoFold=false;toggleBin(false);return}
   if(b.matches('[data-bin-notes]')){transient=null;cancel();ReelDrop.dismiss();pinBoard.open(null,false,true);return}
   if(b.matches('[data-candidates],[data-to-tree]')){
    const onCandidates=b.matches('[data-candidates]');cancel();
@@ -574,6 +582,6 @@ const workShelf=(()=>{
   area.scrollTop+=e.deltaY*(e.deltaMode===1?16:1);
   if(tracker)tracker.refresh();else if(drag?.ghost)over()
  },{passive:false,capture:true});
- return {mount,clear,sync,feedback,message,guideFrom,afterStrip,hit,edgeFollow,edgeStop,busy:()=>!!drag||!!picking||pinBoard.busy()}
+ return {mount,clear,sync,applyWidth,feedback,message,guideFrom,afterStrip,hit,edgeFollow,edgeStop,busy:()=>!!drag||!!picking||pinBoard.busy()}
 })();
 

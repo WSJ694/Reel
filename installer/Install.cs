@@ -14,8 +14,8 @@ using System.Windows.Forms;
 
 [assembly:AssemblyTitle("Reel 四库完整版安装程序")]
 [assembly:AssemblyProduct("Reel")]
-[assembly:AssemblyVersion("2.1.5.0")]
-[assembly:AssemblyFileVersion("2.1.5.0")]
+[assembly:AssemblyVersion("2.1.6.0")]
+[assembly:AssemblyFileVersion("2.1.6.0")]
 
 public sealed class Block {
     public string name {get;set;}

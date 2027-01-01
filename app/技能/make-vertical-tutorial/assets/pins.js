@@ -148,6 +148,7 @@ const pinBoard=(()=>{
   }
   delete sheet.querySelector('#sheetPicks').dataset.opened;sheet.querySelector('#sheetPicks').replaceChildren();sheet.querySelector('#noteBody').replaceChildren();
   doc.before(sheet);
+  if(rail)requestAnimationFrame(()=>workShelf.applyWidth());
   if(restore){
    target?.focus({preventScroll:true});
    if(target?.matches('.notesJump')&&document.querySelector('.work-map.whole'))document.querySelector('#thoughtMap').scrollTo({top:0,behavior:'smooth'})

@@ -2,7 +2,7 @@
 
 在工作台按 Ctrl + K（Mac 用 ⌘ K） 搜索名称或编号。以下目录直接从发布包生成，计数与安装后相同。编号用于定位素材，正式使用前请在卡片里核对来源、操作说明与授权。
 
-[下载 Windows 版](https://github.com/WSJ694/Reel/releases/download/v2.1.5/Install-Reel.exe)　·　[下载 Mac 预览版](https://github.com/WSJ694/Reel/releases/download/v2.1.5/Reel-macOS.zip)　·　[使用教程](guide.md)　·　[配套技能](#配套技能)　·　[制作要求](#制作要求)
+[下载 Windows 版](https://github.com/WSJ694/Reel/releases/download/v2.1.6/Install-Reel.exe)　·　[下载 Mac 预览版](https://github.com/WSJ694/Reel/releases/download/v2.1.6/Reel-macOS.zip)　·　[使用教程](guide.md)　·　[配套技能](#配套技能)　·　[制作要求](#制作要求)
 
 | 素材库 | 条目 | 逐项取到实际文件 |
 | --- | ---: | ---: |

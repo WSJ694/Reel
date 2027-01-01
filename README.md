@@ -4,13 +4,13 @@
   <p><strong>给视频创作者的本地工作台</strong></p>
   <p>悬停预览动效，把模板拖进思路树，让 AI 助手按你的选材继续制作。</p>
   <p>
-    <a href="https://github.com/WSJ694/Reel/releases/download/v2.1.5/Install-Reel.exe"><img src="docs/download.svg" width="298" height="60" alt="下载 Windows x64 完整版"/></a>
+    <a href="https://github.com/WSJ694/Reel/releases/download/v2.1.6/Install-Reel.exe"><img src="docs/download.svg" width="298" height="60" alt="下载 Windows x64 完整版"/></a>
     &nbsp;
-    <a href="https://github.com/WSJ694/Reel/releases/download/v2.1.5/Reel-macOS.zip"><img src="docs/download-mac.svg" width="298" height="60" alt="下载 Mac 预览版，支持 Apple 芯片和 Intel"/></a>
+    <a href="https://github.com/WSJ694/Reel/releases/download/v2.1.6/Reel-macOS.zip"><img src="docs/download-mac.svg" width="298" height="60" alt="下载 Mac 预览版，支持 Apple 芯片和 Intel"/></a>
   </p>
-  <p><a href="https://github.com/WSJ694/Reel/releases/download/v2.1.5/Install-Reel.exe">Windows 10 / 11 · x64</a>　 |　<a href="https://github.com/WSJ694/Reel/releases/download/v2.1.5/Reel-macOS.zip">macOS 13+ · Apple 芯片与 Intel · 预览版</a></p>
+  <p><a href="https://github.com/WSJ694/Reel/releases/download/v2.1.6/Install-Reel.exe">Windows 10 / 11 · x64</a>　 |　<a href="https://github.com/WSJ694/Reel/releases/download/v2.1.6/Reel-macOS.zip">macOS 13+ · Apple 芯片与 Intel · 预览版</a></p>
   <p>两端共用 1,083 项素材与 51 项制作要求。首次安装下载约 5.71 GB，请预留 13 GB。</p>
-  <p><a href="docs/guide.md">图文教程</a>　 · 　<a href="docs/catalog.md">素材与技能</a>　 · 　<a href="https://github.com/WSJ694/Reel/releases/tag/v2.1.5">更新说明</a>　 · 　<a href="https://github.com/WSJ694/Reel/issues">反馈问题</a></p>
+  <p><a href="docs/guide.md">图文教程</a>　 · 　<a href="docs/catalog.md">素材与技能</a>　 · 　<a href="https://github.com/WSJ694/Reel/releases/tag/v2.1.6">更新说明</a>　 · 　<a href="https://github.com/WSJ694/Reel/issues">反馈问题</a></p>
 </div>
 
 ![Reel 的制作思路树与可拖动胶片带](docs/workbench.png)

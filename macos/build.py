@@ -13,7 +13,7 @@ import zipfile
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
 META = json.loads((HERE/'runtimes.json').read_text('utf-8'))
-VERSION='2.1.5'
+VERSION='2.1.6'
 def obtain(d,cache):
     path=cache/d['name']
     if not path.exists():
@@ -57,7 +57,7 @@ def package(cache):
         resource('Reel.icns',struct.pack('>4sI4sI',b'icns',16+len(img),b'ic08',8+len(img))+img)
         for f in ['desktop.py','install.py','bridge.js','runtimes.json','LICENSE-pyobjc-core.txt']:
             resource(f,(HERE/f).read_bytes())
-        for f in ['Reel-2.1.4-Full.json','Reel-2.1.5-update.zip']:
+        for f in ['Reel-2.1.4-Full.json','Reel-2.1.6-update.zip']:
             resource(f,(REPO/'distribution'/f).read_bytes(),store=f.endswith('.zip'))
         for dep in META:
             data=obtain(dep,cache)

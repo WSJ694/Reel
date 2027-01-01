@@ -10,14 +10,14 @@ import subprocess
 import tempfile
 import zipfile
 
-VERSION = '2.1.5'
+VERSION = '2.1.6'
 MAN = '程序/发布清单.json'
 ROOT = Path.home()/'Library/Application Support/Reel'
 DATA = ROOT/'Workspace'
 DEST = ROOT/'Versions'/VERSION
 HERE = Path(__file__).resolve().parent
 INDEX = 'Reel-2.1.4-Full.json'
-PATCH = 'Reel-2.1.5-update.zip'
+PATCH = 'Reel-2.1.6-update.zip'
 KEY = '技能/make-vertical-tutorial/'
 SKIP = ('Reel.exe', '程序/Desk.dll', '程序/WebView2Loader.dll',
         '程序/Microsoft.Web.WebView2.', '程序/python/', '程序/node/')

@@ -17,7 +17,7 @@ def build():
             "/r:System.Windows.Forms.dll", "/r:System.IO.Compression.dll",
             "/r:System.Web.Extensions.dll", "/win32icon:desktop\\FrameDesk.ico",
             "/win32manifest:desktop\\desktop.manifest", "/resource:" + str(INDEX) + ",reel.index",
-            "/resource:distribution\\Reel-2.1.5-update.zip,reel.update",
+            "/resource:distribution\\Reel-2.1.6-update.zip,reel.update",
             "/resource:installer\\fangmu.py,reel.fang", "/resource:installer\\Fangmu.cmd,reel.cmd",
             "/out:" + str(target), "installer\\Install.cs", "installer\\Setup.cs"]
     subprocess.run(args, cwd=ROOT, check=True)

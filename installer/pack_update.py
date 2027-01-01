@@ -31,7 +31,7 @@ def pack(source):
     for name,data in files.items():
         db[name]=[hashlib.sha256(data).hexdigest(),len(data)]
     files[MAN]=json.dumps(db,ensure_ascii=False,separators=(",",":")).encode()
-    with zipfile.ZipFile(ROOT/"distribution/Reel-2.1.5-update.zip","w") as z:
+    with zipfile.ZipFile(ROOT/"distribution/Reel-2.1.6-update.zip","w") as z:
         for name,data in files.items():
             info=zipfile.ZipInfo(name,(2026,12,31,0,0,0))
             info.create_system=0

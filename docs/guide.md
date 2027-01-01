@@ -8,14 +8,14 @@
 
 ### Windows 10 / 11 · x64
 
-1. 下载 [Install-Reel.exe](https://github.com/WSJ694/Reel/releases/download/v2.1.5/Install-Reel.exe)，先看[校验方法](build.md)。这一个文件就能开始安装。
+1. 下载 [Install-Reel.exe](https://github.com/WSJ694/Reel/releases/download/v2.1.6/Install-Reel.exe)，先看[校验方法](build.md)。这一个文件就能开始安装。
 2. 选择本地目录。例如选 `D:\Apps`，工作台会放在 `D:\Apps\Reel`。建议预留 13 GB。若「Reel」已存在，安装器会停止，以免覆盖旧版本。
 3. 点击「下载并打开」。安装器按顺序核对分段、整包和解压后的文件数量。下载中断后再选同一个目录，已通过校验的分段可以继续使用。想用方木做实操说明，可勾选「同时准备方木渲染依赖」。
 4. 下次直接打开 `Reel.exe`。保留旁边的「程序」「技能」「资源」三个目录。无需单独安装 Python、Node.js 或把电脑盘符改成 E。
 
 ### Mac · macOS 13 及以上
 
-1. 下载 [Reel-macOS.zip](https://github.com/WSJ694/Reel/releases/download/v2.1.5/Reel-macOS.zip)。Apple 芯片和 Intel 使用同一个安装包。对照[校验表](https://github.com/WSJ694/Reel/releases/download/v2.1.5/SHA256SUMS.txt)确认下载完整。
+1. 下载 [Reel-macOS.zip](https://github.com/WSJ694/Reel/releases/download/v2.1.6/Reel-macOS.zip)。Apple 芯片和 Intel 使用同一个安装包。对照[校验表](https://github.com/WSJ694/Reel/releases/download/v2.1.6/SHA256SUMS.txt)确认下载完整。
 2. 在访达中解压，将 `Reel.app` 拖进「应用程序」文件夹，打开它。首次运行会在当前用户目录准备 Python、下载并校验四库数据。无需安装 Windows 或 WebView2。
 3. 下一次仍打开 `Reel.app`。按 ⌘ K 搜索，点「取用副本」后用访达选择文件夹。导入时保留原文件地址，在 Reel 工作区生成本地预览副本。
 4. 这是未签名、未经 Apple 公证的预览版。安装、WebKit 界面和本地服务做过分项测试，尚未在真实 Mac 上验收。系统可能阻止启动。请按 [Apple 的安全说明](https://support.apple.com/zh-cn/102445)检查来源，无法核实来源时停止安装。无需关闭系统安全保护。
@@ -25,6 +25,12 @@
 ![工作台包含思路树和一排可拖动的胶片](workbench.png)
 
 打开工作台，初次使用会看到「选题待定」。按住画布空白处可以平移，按住 Ctrl（Mac 可用 ⌘）滚动滚轮可以缩放。胶片带会随机展示四库里的素材。横向拖动、触控板横滑、Shift 加滚轮或两端箭头都能换图。向上拖动胶片可以选材。
+
+### 调整画布和小窗
+
+- 放大画布后可以单独缩放、平移。按 Esc 退出大图，普通画布回到进入前的位置。双击画布空白处可重新居中。
+- Windows 用 Ctrl + K，Mac 用 ⌘ K。输入关键词后，按一次 Esc 可退出检索并回到原页面。
+- 窄窗口会自动收起素材库旁的思路树，窗口变宽时会自动恢复。主动收起的侧栏会保持收起，点边缘的「思路树」可重新展开。正在查看分支记录时，先保留记录，关闭后再调整侧栏。
 
 ## 2 · 在灵感库找到模板
 
@@ -89,7 +95,7 @@ Windows 双击安装目录里的 `Fangmu.cmd` 检查本地环境。第一次会�
 Mac 工作台自带方木技能原件。使用方木的独立渲染脚本前，需准备 Node.js、FFmpeg、FFprobe 和 `@napi-rs/canvas`。可在安装了前述工具后用终端检查环境，以下命令不渲染视频。
 
 ```sh
-node "$HOME/Library/Application Support/Reel/Versions/2.1.5/技能/fangmu-motion/scripts/render.cjs" doctor
+node "$HOME/Library/Application Support/Reel/Versions/2.1.6/技能/fangmu-motion/scripts/render.cjs" doctor
 ```
 
 Mac 的五个助手入口按本机路径检测。豆包工作需能定位唯一的本地工作区。没有找到时会提示检查，仍可复制接入说明。入口检测通过也需用支持本地文件的客户端核实新对话实际收到的内容。
@@ -107,6 +113,6 @@ Mac 的五个助手入口按本机路径检测。豆包工作需能定位唯一�
 
 **Windows 程序无法打开。** 确认是 Windows x64，安装有 .NET Framework 4.8 和 [WebView2 运行时](https://developer.microsoft.com/microsoft-edge/webview2/)。检查是否完整解压，路径过长可换到较短的位置。手动分段安装见[离线说明](build.md)。
 
-**Mac 下载中断。** 保留已校验的分段，再次打开应用。联网不便时可按[离线安装](build.md)准备分段。应用在当前用户的 `~/Library/Application Support/Reel/Versions/2.1.5` 存放程序和素材，备份时请区分安装目录与个人工作区。
+**Mac 下载中断。** 保留已校验的分段，再次打开应用。联网不便时可按[离线安装](build.md)准备分段。应用在当前用户的 `~/Library/Application Support/Reel/Versions/2.1.6` 存放程序和素材，备份时请区分安装目录与个人工作区。
 
 **某个模板能预览，但第三方工程无法运行。** 先看卡片的来源和副本说明。预览、独立实现和原作者的工程有不同的依赖。有的场景还需要 Blender、特定字体、账号或授权。遇到导入文件失效，先确认它还在原位置。

@@ -639,12 +639,16 @@ function followBranch(port){
 
 
 let openingAt=0;
-const mapViews=new Map();
+// 普通视图和大图分别记住每个选题的缩放与平移。重绘只替换节点，分支收放状态两边共享。
+const mapViews=new Map(),largeViews=new Map();
 let view,activeMap;
 function getView(){
  const key=current().id;
  if(!mapViews.has(key))mapViews.set(key,{dx:0,dy:0,factor:1,fold:new Set()});
- return mapViews.get(key)
+ const base=mapViews.get(key);
+ if(!expanded)return base;
+ if(!largeViews.has(key))largeViews.set(key,{dx:0,dy:0,factor:1,fold:base.fold});
+ return largeViews.get(key)
 }
 function viewportHTML(){
  return '<div class="mapCard"><div class="work-map'+(expanded?' whole':'')+'"><div class="map-board"><div class="guide-marks" aria-hidden="true"></div>'+
@@ -742,8 +746,7 @@ const ro=new ResizeObserver(()=>{
  }
  if(narrow!==widthBand()){
   const el=activeMap.port;
-  const keep=activeMap.restore;
-  el.replaceWith(el.cloneNode(false));$('.map-viewport').innerHTML='<div id="workspaceTree"></div>';draw();activeMap.restore=keep
+  el.replaceWith(el.cloneNode(false));$('.map-viewport').innerHTML='<div id="workspaceTree"></div>';draw()
  }else{
   const changed=spreadBranches();
   if(changed)activeMap.configure();
@@ -803,10 +806,8 @@ function frameMap(open){
  const from=box.getBoundingClientRect(),state=snapshotMap();
  framing?.cancel();scaleMotion?.cancel();
  expanded=open;editing='';
- if(open){
-  activeMap.restore={dx:view.dx,dy:view.dy,factor:view.factor};
-  view.dx=view.dy=0;view.factor=1
- }else if(activeMap.restore)Object.assign(view,activeMap.restore);
+ largeViews.clear();
+ view=getView();
  holder.scrollTop=0;
  box.classList.toggle('whole',open);
  holder.style.setProperty('--mapToolsH',Math.ceil(holder.querySelector('.tree-heading').getBoundingClientRect().height)+'px');
@@ -992,7 +993,7 @@ function click(d,button){
  return false
 }
 function detach(){if(pinBoard.visible())pinBoard.close();else pinBoard.stop();visibility.disconnect();ro.disconnect();activeMap=null}
-function cancel(){if(editing){editing='';refresh();return true}if(expanded){frameMap(false);return true}return false}
+function cancel(){if(editing){editing='';refresh();return true}if(expanded&&activeMap?.el.isConnected){frameMap(false);return true}return false}
 // 画布、胶片、四库侧栏都在当前选题的同一组 pins 上操作。按用途保存正文指定。
 function libraryMaterial(x){return !!x&&!x.memory&&isActive(x)&&(x.userFile||groups.includes(x.g))&&!!x.uid}
 function branchView(){
@@ -1111,6 +1112,6 @@ function bindNote(){
 }
 
 
-return {finish,reindex(){available=null},dropStatus,transfer,drawNote,drawSelection,pinItem,changePin,showBranch,chooseBook,branchView,libraryMaterial,linkFromStrip,candidates,approvedCount,treeHTML,bind,click,cancel,pinControl,steps,reset:()=>{editing='';expanded=false;lastMapBook=''},detach}
+return {finish,reindex(){available=null},dropStatus,transfer,drawNote,drawSelection,pinItem,changePin,showBranch,chooseBook,branchView,libraryMaterial,linkFromStrip,candidates,approvedCount,treeHTML,bind,click,cancel,pinControl,steps,reset:()=>{editing='';expanded=false;largeViews.clear();lastMapBook=''},detach}
 })();
 
