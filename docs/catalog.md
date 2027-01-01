@@ -2,7 +2,7 @@
 
 在工作台按 Ctrl + K（Mac 用 ⌘ K） 搜索名称或编号。以下目录直接从发布包生成，计数与安装后相同。编号用于定位素材，正式使用前请在卡片里核对来源、操作说明与授权。
 
-[下载 Windows 版](https://github.com/WSJ694/Reel/releases/download/v2.1.6/Install-Reel.exe)　·　[下载 Mac 预览版](https://github.com/WSJ694/Reel/releases/download/v2.1.6/Reel-macOS.zip)　·　[使用教程](guide.md)　·　[配套技能](#配套技能)　·　[制作要求](#制作要求)
+[下载 Windows 版](https://github.com/WSJ694/Reel/releases/download/v2.1.7/Install-Reel.exe)　·　[下载 Mac 预览版](https://github.com/WSJ694/Reel/releases/download/v2.1.7/Reel-macOS.zip)　·　[使用教程](guide.md)　·　[配套技能](#配套技能)　·　[制作要求](#制作要求)
 
 | 素材库 | 条目 | 逐项取到实际文件 |
 | --- | ---: | ---: |
@@ -81,7 +81,7 @@
 
 ## 制作要求
 
-共 51 项。下表前 33 项均在[主文件全文](../app/技能/make-vertical-tutorial/references/制作要求全文.md)，后 18 项链接到各自手册。另有 [11 条速查](../app/技能/make-vertical-tutorial/assets/general-rules.js)。
+共 52 项。下表前 33 项均在[主文件全文](../app/技能/make-vertical-tutorial/references/制作要求全文.md)，后 19 项链接到各自手册。另有 [11 条速查](../app/技能/make-vertical-tutorial/assets/general-rules.js)。
 
 | 序号 | 名称 | 来源 |
 | ---: | --- | --- |
@@ -136,6 +136,7 @@
 | 49 | 长期记忆与纠错复查 | [操作手册](../app/%E6%8A%80%E8%83%BD/make-vertical-tutorial/references/%E9%95%BF%E6%9C%9F%E8%AE%B0%E5%BF%86.md) |
 | 50 | 全帧与原声核实 | [操作手册](../app/%E6%8A%80%E8%83%BD/make-vertical-tutorial/references/%E9%9F%B3%E7%94%BB%E6%A0%B8%E6%9F%A5.md) |
 | 51 | 项目思路树与制作联查 | [操作手册](../app/%E6%8A%80%E8%83%BD/make-vertical-tutorial/references/%E9%A1%B9%E7%9B%AE%E6%80%9D%E8%B7%AF%E6%A0%91.md) |
+| 52 | 实时剪辑与手动修改 | [操作手册](../app/技能/make-vertical-tutorial/references/剪辑台.md) |
 
 ## 学习资料
 

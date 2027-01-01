@@ -2,15 +2,15 @@
   <img src="docs/mark.png" width="72" height="72" alt="Reel 应用图标">
   <h1>Reel</h1>
   <p><strong>给视频创作者的本地工作台</strong></p>
-  <p>悬停预览动效，把模板拖进思路树，让 AI 助手按你的选材继续制作。</p>
+  <p>把模板拖进思路树，在时间线上看助手剪到哪了。你动过的片段，下一轮接着用。</p>
   <p>
-    <a href="https://github.com/WSJ694/Reel/releases/download/v2.1.6/Install-Reel.exe"><img src="docs/download.svg" width="298" height="60" alt="下载 Windows x64 完整版"/></a>
+    <a href="https://github.com/WSJ694/Reel/releases/download/v2.1.7/Install-Reel.exe"><img src="docs/download.svg" width="298" height="60" alt="下载 Windows x64 完整版"/></a>
     &nbsp;
-    <a href="https://github.com/WSJ694/Reel/releases/download/v2.1.6/Reel-macOS.zip"><img src="docs/download-mac.svg" width="298" height="60" alt="下载 Mac 预览版，支持 Apple 芯片和 Intel"/></a>
+    <a href="https://github.com/WSJ694/Reel/releases/download/v2.1.7/Reel-macOS.zip"><img src="docs/download-mac.svg" width="298" height="60" alt="下载 Mac 预览版，支持 Apple 芯片和 Intel"/></a>
   </p>
-  <p><a href="https://github.com/WSJ694/Reel/releases/download/v2.1.6/Install-Reel.exe">Windows 10 / 11 · x64</a>　 |　<a href="https://github.com/WSJ694/Reel/releases/download/v2.1.6/Reel-macOS.zip">macOS 13+ · Apple 芯片与 Intel · 预览版</a></p>
-  <p>两端共用 1,083 项素材与 51 项制作要求。首次安装下载约 5.71 GB，请预留 13 GB。</p>
-  <p><a href="docs/guide.md">图文教程</a>　 · 　<a href="docs/catalog.md">素材与技能</a>　 · 　<a href="https://github.com/WSJ694/Reel/releases/tag/v2.1.6">更新说明</a>　 · 　<a href="https://github.com/WSJ694/Reel/issues">反馈问题</a></p>
+  <p><a href="https://github.com/WSJ694/Reel/releases/download/v2.1.7/Install-Reel.exe">Windows 10 / 11 · x64</a>　 |　<a href="https://github.com/WSJ694/Reel/releases/download/v2.1.7/Reel-macOS.zip">macOS 13.5+ · Apple 芯片与 Intel · 预览版</a></p>
+  <p>两端共用 1,083 项素材与 52 项制作要求。首次安装另下载约 5.71 GB 素材，请预留 14 GB。</p>
+  <p><a href="docs/guide.md">图文教程</a>　 · 　<a href="docs/catalog.md">素材与技能</a>　 · 　<a href="https://github.com/WSJ694/Reel/releases/tag/v2.1.7">更新说明</a>　 · 　<a href="https://github.com/WSJ694/Reel/issues">反馈问题</a></p>
 </div>
 
 ![Reel 的制作思路树与可拖动胶片带](docs/workbench.png)
@@ -22,6 +22,14 @@
 3. **交给助手。** 等到「已存本地」，点「连接助手」。在支持本地文件的客户端开新对话，让它核对这期选材。也可以先不选素材，由 AI 选择。
 
 [跟着截图试一次 →](docs/guide.md)　　[离线安装与文件校验 →](docs/build.md)
+
+## 直接进剪辑台
+
+点击顶栏 **剪辑台**。已关联本期时直接看到对应轨道，还没有本期时进入独立保存的自由剪辑区。只想找其他工程，再点「工程列表 → 从文件夹载入」。
+
+![使用 Reel 自有图标测试手调分割、移动和后续接剪](docs/editor.png)
+
+图中第一段已手动缩短并分成两段，第二条轨道也换过位置。使用 Reel 写入工具的助手会先读当前时间线，保留手改，再往后添加内容。你可以随时点「暂停 AI 写入」。[查看操作与冲突处理 →](docs/guide.md#editor)
 
 ## 每一次换画面，先找到观众正在看的东西
 
@@ -36,7 +44,7 @@
 | [MotionFace](docs/catalog-3.md) | **110** 项案例，含 47 项整理工程和 63 项独立实现 |
 | [E 盘源码库](docs/catalog-4.md) | **282** 项，含 273 个来源压缩包和 9 个独立实现，任意本地盘均可安装 |
 
-**制作要求**　[33 段主文](app/技能/make-vertical-tutorial/references/制作要求全文.md)与 [18 份手册](docs/catalog.md#制作要求)涵盖开场五秒、视觉锚点、模板、三维、口播和交付复核。
+**制作要求**　[33 段主文](app/技能/make-vertical-tutorial/references/制作要求全文.md)与 [19 份手册](docs/catalog.md#制作要求)涵盖开场五秒、视觉锚点、模板、三维、口播和交付复核。
 
 **配套技能**　[方木实操动效](app/技能/fangmu-motion/SKILL.md)等 [56 个 Skill 和两套工具](docs/catalog.md#配套技能)，另有 47 份参考片拆解、8 份方法课笔记和 31 项字效。
 
@@ -62,7 +70,7 @@
 
 - Windows 版需要 Windows x64、.NET Framework 4.8 和 [WebView2](https://developer.microsoft.com/microsoft-edge/webview2/)。应用与安装器未签商业证书，可先[核对 SHA-256](docs/build.md)。
 - Windows 版自带 Python 和 Node.js。勾选方木依赖会另行获取约 135 MB。Blender、语音工具、第三方账号和部分工程环境按需配置。
-- Mac 预览版使用系统 WebKit 和包内 Python，支持两种芯片。窗口、访达和第三方客户端需在 Mac 实机进一步验证。方木渲染另需 Node.js、Canvas 和 FFmpeg。
+- Mac 预览版使用系统 WebKit 和包内 Python、Node.js，支持两种芯片。窗口、访达和第三方客户端需在 Mac 实机进一步验证。方木渲染另需 Node.js、Canvas 和 FFmpeg。
 - 个人选材和进度保存在本机。安装包不含原用户的账号、聊天记录、历史项目、私人原片或声纹。接入外部模型前请留意自己的文件名、笔记和使用费用。
 - 请按各条目来源核对代码、字体和音画的使用范围。预览、独立实现与原工程的条件可能不同。详见[来源与依赖](NOTICE.md)。
 
@@ -95,4 +103,4 @@ Mac 构建见[开发指南](docs/build.md)。Windows 下载源码后先完整解
 
 [WSJ694](https://github.com/WSJ694) 维护项目，Codex 协助开发与测试。 [查看全部贡献者 →](https://github.com/WSJ694/Reel/graphs/contributors)
 
-感谢 [Three.js](https://github.com/mrdoob/three.js)、[jsMind](https://github.com/hizzgdev/jsmind) 等上游项目。更多来源见[致谢与依赖](NOTICE.md)。
+剪辑台基于 [OpenFilm](https://github.com/openfilm/openfilm) 的 MIT 许可代码独立集成。感谢 [Three.js](https://github.com/mrdoob/three.js)、[jsMind](https://github.com/hizzgdev/jsmind) 等上游项目。更多来源见[致谢与依赖](NOTICE.md)。

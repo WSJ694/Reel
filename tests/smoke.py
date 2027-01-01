@@ -32,7 +32,7 @@ def check(root, work, full=False):
         return out
 
     init, info = call({"op": "init"}, {"op": "assistants", "data": {"action": "status"}})
-    assert info["count"] == 51 and len(info["clients"]) == 5, info.get("note")
+    assert info["count"] == 52 and len(info["clients"]) == 5, info.get("note")
     assert not init["files"] and not init["owner"]
     ids = init["takeIds"]
     assert len(ids) == len(set(ids)) == 1141
@@ -84,7 +84,7 @@ def check(root, work, full=False):
     current, = call({"op": "tree", "data": {"action": "read"}})
     assert current["rev"] == 2 and "5-1" not in current["data"]["books"][0]["pins"]
     assert not (work / ".codex").exists()
-    print("通过。已核对 51 项要求、5 个入口、1,141 项索引、导入、分支顺序、冲突和禁放。")
+    print("通过。已核对 52 项要求、5 个入口、1,141 项索引、导入、分支顺序、冲突和禁放。")
 
 
 if __name__ == "__main__":

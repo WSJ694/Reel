@@ -8,8 +8,8 @@ using System.Runtime.InteropServices;
 [assembly:AssemblyTitle("Reel")]
 [assembly:AssemblyProduct("Reel")]
 [assembly:AssemblyDescription("Reel · 四库完整版")]
-[assembly:AssemblyVersion("2.1.6.0")]
-[assembly:AssemblyFileVersion("2.1.6.0")]
+[assembly:AssemblyVersion("2.1.7.0")]
+[assembly:AssemblyFileVersion("2.1.7.0")]
 class Launch {
  [DllImport("shell32.dll",CharSet=CharSet.Unicode)] static extern int SetCurrentProcessExplicitAppUserModelID(string name);
  [DllImport("user32.dll")] static extern bool ShowWindow(IntPtr h,int n);

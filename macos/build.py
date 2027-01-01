@@ -13,7 +13,7 @@ import zipfile
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
 META = json.loads((HERE/'runtimes.json').read_text('utf-8'))
-VERSION='2.1.6'
+VERSION='2.1.7'
 def obtain(d,cache):
     path=cache/d['name']
     if not path.exists():
@@ -43,7 +43,8 @@ def package(cache):
         CFBundleIdentifier='io.github.wsj694.reel', CFBundleVersion=VERSION,
         CFBundleShortVersionString=VERSION,CFBundleExecutable='Reel',CFBundleIconFile='Reel.icns',
         CFBundleInfoDictionaryVersion='6.0',CFBundlePackageType='APPL',
-        LSMinimumSystemVersion='13.0',LSMultipleInstancesProhibited=True,
+        LSMinimumSystemVersion='13.5',LSMultipleInstancesProhibited=True,
+        NSAppTransportSecurity=dict(NSAllowsLocalNetworking=True),
         NSHighResolutionCapable=True,NSPrincipalClass='NSApplication',
         NSDownloadsFolderUsageDescription='读取你放入 ReelFiles 的离线资源分段。',
         NSDocumentsFolderUsageDescription='读取你选择的图片视频，保存取用的素材与笔记。',
@@ -57,10 +58,21 @@ def package(cache):
         resource('Reel.icns',struct.pack('>4sI4sI',b'icns',16+len(img),b'ic08',8+len(img))+img)
         for f in ['desktop.py','install.py','bridge.js','runtimes.json','LICENSE-pyobjc-core.txt']:
             resource(f,(HERE/f).read_bytes())
-        for f in ['Reel-2.1.4-Full.json','Reel-2.1.6-update.zip']:
+        for f in ['Reel-2.1.4-Full.json','Reel-2.1.7-update.zip']:
             resource(f,(REPO/'distribution'/f).read_bytes(),store=f.endswith('.zip'))
         for dep in META:
             data=obtain(dep,cache)
+            if dep['name'].startswith('node-v'):
+                cpu='arm64' if 'arm64' in dep['name'] else 'x86_64'
+                root=dep['name'].removesuffix('.tar.gz')
+                with tarfile.open(fileobj=io.BytesIO(data),mode='r:gz') as runtime:
+                    node=runtime.extractfile(root+'/bin/node').read()
+                    if struct.unpack_from('<II',node)!=(0xfeedfacf,0x0100000c if cpu=='arm64' else 0x01000007):
+                        raise ValueError('Node 架构不匹配')
+                    resource('node-'+cpu,node,executable=True)
+                    resource('node-'+cpu+'.sha256',hashlib.sha256(node).hexdigest().encode())
+                    resource('LICENSE-node-'+cpu+'.txt',runtime.extractfile(root+'/LICENSE').read())
+                continue
             if dep['name'].endswith('.whl'):
                 with zipfile.ZipFile(io.BytesIO(data))as wheel:
                     for p in wheel.namelist():

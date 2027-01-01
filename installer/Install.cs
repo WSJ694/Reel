@@ -14,8 +14,8 @@ using System.Windows.Forms;
 
 [assembly:AssemblyTitle("Reel 四库完整版安装程序")]
 [assembly:AssemblyProduct("Reel")]
-[assembly:AssemblyVersion("2.1.6.0")]
-[assembly:AssemblyFileVersion("2.1.6.0")]
+[assembly:AssemblyVersion("2.1.7.0")]
+[assembly:AssemblyFileVersion("2.1.7.0")]
 
 public sealed class Block {
     public string name {get;set;}
@@ -233,6 +233,7 @@ sealed class Installer {
                     throw new InvalidDataException("更新文件路径或长度异常。");
                 if(entry!=e&&(!map.ContainsKey(name)||Convert.ToInt64(map[name][1])!=entry.Length))
                     throw new InvalidDataException("缺少更新条目。");
+                Directory.CreateDirectory(Path.GetDirectoryName(dst));
                 using(var src=entry.Open())
                 using(var writer=new FileStream(dst,FileMode.Create,FileAccess.Write))src.CopyTo(writer);
                 if(entry!=e)using(var f=File.OpenRead(dst))

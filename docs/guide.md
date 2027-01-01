@@ -4,21 +4,21 @@
 
 ## 1 · 下载和打开
 
-按系统下载其中一个文件。两端内置相同的转场检查，首次安装使用相同的 57 个素材分段。请预留至少 13 GB，安装中断后再次打开可复用已校验的分段。
+按系统下载其中一个文件。两端内置相同的转场检查，首次安装使用相同的 57 个素材分段。请预留至少 14 GB，安装中断后再次打开可复用已校验的分段。
 
 ### Windows 10 / 11 · x64
 
-1. 下载 [Install-Reel.exe](https://github.com/WSJ694/Reel/releases/download/v2.1.6/Install-Reel.exe)，先看[校验方法](build.md)。这一个文件就能开始安装。
-2. 选择本地目录。例如选 `D:\Apps`，工作台会放在 `D:\Apps\Reel`。建议预留 13 GB。若「Reel」已存在，安装器会停止，以免覆盖旧版本。
+1. 下载 [Install-Reel.exe](https://github.com/WSJ694/Reel/releases/download/v2.1.7/Install-Reel.exe)，先看[校验方法](build.md)。这一个文件就能开始安装。
+2. 选择本地目录。例如选 `D:\Apps`，工作台会放在 `D:\Apps\Reel`。建议预留 14 GB。若「Reel」已存在，安装器会停止，以免覆盖旧版本。
 3. 点击「下载并打开」。安装器按顺序核对分段、整包和解压后的文件数量。下载中断后再选同一个目录，已通过校验的分段可以继续使用。想用方木做实操说明，可勾选「同时准备方木渲染依赖」。
 4. 下次直接打开 `Reel.exe`。保留旁边的「程序」「技能」「资源」三个目录。无需单独安装 Python、Node.js 或把电脑盘符改成 E。
 
-### Mac · macOS 13 及以上
+### Mac · macOS 13.5 及以上
 
-1. 下载 [Reel-macOS.zip](https://github.com/WSJ694/Reel/releases/download/v2.1.6/Reel-macOS.zip)。Apple 芯片和 Intel 使用同一个安装包。对照[校验表](https://github.com/WSJ694/Reel/releases/download/v2.1.6/SHA256SUMS.txt)确认下载完整。
-2. 在访达中解压，将 `Reel.app` 拖进「应用程序」文件夹，打开它。首次运行会在当前用户目录准备 Python、下载并校验四库数据。无需安装 Windows 或 WebView2。
+1. 下载 [Reel-macOS.zip](https://github.com/WSJ694/Reel/releases/download/v2.1.7/Reel-macOS.zip)。Apple 芯片和 Intel 使用同一个安装包。对照[校验表](https://github.com/WSJ694/Reel/releases/download/v2.1.7/SHA256SUMS.txt)确认下载完整。
+2. 在访达中解压，将 `Reel.app` 拖进「应用程序」文件夹，打开它。首次运行会在当前用户目录准备 Python 与 Node.js、下载并校验四库数据。无需安装 Windows 或 WebView2。
 3. 下一次仍打开 `Reel.app`。按 ⌘ K 搜索，点「取用副本」后用访达选择文件夹。导入时保留原文件地址，在 Reel 工作区生成本地预览副本。
-4. 这是未签名、未经 Apple 公证的预览版。安装、WebKit 界面和本地服务做过分项测试，尚未在真实 Mac 上验收。系统可能阻止启动。请按 [Apple 的安全说明](https://support.apple.com/zh-cn/102445)检查来源，无法核实来源时停止安装。无需关闭系统安全保护。
+4. 这是未签名、未经 Apple 公证的预览版。安装、WebKit 界面和本地服务做过分项测试，尚未在真实 Mac 上验收。Windows 上的 WebKit 测试环境缺少音频接口，Mac 声画播放、文件选择与窗口切换仍待实机验证。系统可能阻止启动。请按 [Apple 的安全说明](https://support.apple.com/zh-cn/102445)检查来源，无法核实来源时停止安装。无需关闭系统安全保护。
 
 首次使用可以先打开「制作要求 → 视觉锚点与模板底线」，阅读[转场示例](transitions.md)。查看规则和拖入素材都不会开始做片。
 
@@ -95,12 +95,34 @@ Windows 双击安装目录里的 `Fangmu.cmd` 检查本地环境。第一次会�
 Mac 工作台自带方木技能原件。使用方木的独立渲染脚本前，需准备 Node.js、FFmpeg、FFprobe 和 `@napi-rs/canvas`。可在安装了前述工具后用终端检查环境，以下命令不渲染视频。
 
 ```sh
-node "$HOME/Library/Application Support/Reel/Versions/2.1.6/技能/fangmu-motion/scripts/render.cjs" doctor
+node "$HOME/Library/Application Support/Reel/Versions/2.1.7/技能/fangmu-motion/scripts/render.cjs" doctor
 ```
 
 Mac 的五个助手入口按本机路径检测。豆包工作需能定位唯一的本地工作区。没有找到时会提示检查，仍可复制接入说明。入口检测通过也需用支持本地文件的客户端核实新对话实际收到的内容。
 
+<a id="editor"></a>
+## 7 · 在同一条时间线上接着剪
+
+点击工作台顶栏的「剪辑台」，也可以按 Windows 的 `Ctrl + Alt + E` 或 Mac 的 `⌘ + ⌥ + E`。预览在上面，轨道在下面，点选片段可在右侧调整属性。
+
+![Reel 图标作为测试素材，顶栏显示本期同步和暂停写入入口](editor.png)
+
+| 看到的状态 | 对应内容 |
+| --- | --- |
+| 自由剪辑 | 独立保存在本机工作区的 `Editor/自由剪辑`，打开界面不会创建选题或启动制作 |
+| 本期同步中 | 正式开工并确认画幅后，跟随对应项目的时间线。已手动编辑其他工程时，先保存，再点「回到本期」 |
+| 工程列表 | 查看其他工程。只有需要手动载入已有目录时才点「从文件夹载入」，请选含 `film.html` 的目录 |
+| AI 写入已暂停 | 你仍可以手动剪辑，Reel 的助手提交工具会拒绝新写入 |
+
+**接剪练习。** 在已有本期的测试副本中，先点「暂停 AI 写入」，拖短片段尾部，把播放头放在片段中间进行分割，再把下一段往后挪。等自动保存完成后点「允许 AI 写入」。在已配置、能访问本地工程的助手中说「读取本期最新时间线，保留我刚改过的片段和顺序，接着剪下一段」。手动锁轨会继续生效。返回工作台时播放会暂停。
+
+**如果出现冲突。** 助手需要重新读取已保存的时间线，把新内容合入最新版。旧提交会被拒绝。只有明确要求改动手调片段时才允许按单个片段编号处理，锁轨仍优先。直接从外部改写文件的程序不受此开关控制。重要改动先备份。自由剪辑和独立工程不会悄悄变成本期。
+
+**更新时机。** 预览跟随助手每次成功保存的版本。Reel 不包含模型账号或独立版的聊天侧栏。剪辑台预览不能替代正式交付的渲染与检查。开发者可查看[时间线指令与备份说明](../app/技能/make-vertical-tutorial/references/剪辑台.md)。
+
 ## 备份和迁移
+
+备份自由剪辑时保留整个 `Editor` 目录。备份正式工程时保留项目目录中的「剪辑台」「剪辑台备份」、原始媒体和项目记录。跨电脑后按实际工程位置重新核对关联。
 
 - 在右上角菜单打开「我的工作区」。Mac 的个人数据在 `~/Library/Application Support/Reel/Workspace`。Windows 完整版默认保存在 `%LOCALAPPDATA%\FrameDesk\Complete`。关闭软件后可以备份这个目录。导入的素材引用原文件，原文件也要单独保管。
 - 旧示例版使用独立的 `Community` 目录。旧示例的编号与正式条目不同。先导出需要的笔记，在完整版重新选材。请勿直接覆盖新工作区。
@@ -113,6 +135,6 @@ Mac 的五个助手入口按本机路径检测。豆包工作需能定位唯一�
 
 **Windows 程序无法打开。** 确认是 Windows x64，安装有 .NET Framework 4.8 和 [WebView2 运行时](https://developer.microsoft.com/microsoft-edge/webview2/)。检查是否完整解压，路径过长可换到较短的位置。手动分段安装见[离线说明](build.md)。
 
-**Mac 下载中断。** 保留已校验的分段，再次打开应用。联网不便时可按[离线安装](build.md)准备分段。应用在当前用户的 `~/Library/Application Support/Reel/Versions/2.1.6` 存放程序和素材，备份时请区分安装目录与个人工作区。
+**Mac 下载中断。** 保留已校验的分段，再次打开应用。联网不便时可按[离线安装](build.md)准备分段。应用在当前用户的 `~/Library/Application Support/Reel/Versions/2.1.7` 存放程序和素材，备份时请区分安装目录与个人工作区。
 
 **某个模板能预览，但第三方工程无法运行。** 先看卡片的来源和副本说明。预览、独立实现和原作者的工程有不同的依赖。有的场景还需要 Blender、特定字体、账号或授权。遇到导入文件失效，先确认它还在原位置。

@@ -20,3 +20,10 @@
     document.body.style.fontFamily='"PingFang SC",-apple-system,BlinkMacSystemFont,sans-serif';
   });
 })();
+// 让剪辑器作为独立的第一方 WebKit 视图运行，保留工作台的顶栏。
+// 原生层只允许该工作台请求装入本机引擎已签发的地址。
+window.ReelMacCut={
+  send(type){window.webkit.messageHandlers.reel.postMessage(JSON.stringify({op:'cutControl',serial:0,data:{type}}))},
+  layout(visible,offset){window.webkit.messageHandlers.reel.postMessage(JSON.stringify({op:'cutControl',serial:0,data:{type:'layout',visible,offset}}))},
+  load(url,turn){window.webkit.messageHandlers.reel.postMessage(JSON.stringify({op:'cutControl',serial:0,data:{type:'load',url,turn}}))}
+};

@@ -2,6 +2,8 @@
 
 Reel 是独立的 Windows 和 macOS 桌面项目。程序中提到的助手和产品名称用于说明兼容入口。平台名称、商标及使用条款归相应权利人。
 
+- [OpenFilm 0.6.4](https://github.com/openfilm/openfilm) 提供本地时间线编辑器。Reel 独立维护入口、宿主界面与手动编辑保护。保留 [MIT 许可](app/程序/声明/OpenFilm-LICENSE)、[第三方说明](app/程序/声明/OpenFilm-THIRD_PARTY_NOTICES.md)与[名称使用说明](app/程序/声明/OpenFilm-TRADEMARK.md)。
+- macOS 包含 [Node.js 24.21.0](https://nodejs.org/dist/v24.21.0/) 的两种架构与对应许可。剪辑依赖版本和摘要见[锁文件](app/程序/剪辑台/package-lock.json)。
 - [jsMind](app/程序/声明/jsmind-0.9.1.txt) 提供思路树布局。
 - [Three.js](app/程序/声明/three-0.160.1.txt) 用于中央片盘的三维显示。
 - 胶片轮播参考 [Codrops 3D Carousel](app/程序/声明/codrops-3dcarousel.txt)，已改为本地拖放和父层旋转。

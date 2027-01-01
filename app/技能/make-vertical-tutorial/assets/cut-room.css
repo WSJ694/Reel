@@ -1,0 +1,55 @@
+body aside nav #cutOpen{display:inline-flex;align-items:center;gap:5px;flex:none;white-space:nowrap}
+body aside nav #cutOpen strong{display:inline;font-size:inherit;font-weight:inherit}
+body aside nav #cutOpen svg{display:block;width:16px;height:16px;color:#e14c18}
+body aside nav #cutOpen:hover{color:#c53c0e}
+@media(max-width:1470px){body aside nav:has(#cutOpen){gap:clamp(10px,1.3vw,19px)}}
+@media(max-width:1280px){body aside nav #cutOpen svg{display:none}body aside nav:has(#cutOpen){gap:12px}}
+@media(max-width:1150px){body aside nav:has(#cutOpen){gap:9px}body:has(#cutOpen) #linkApps strong{display:none!important}}
+@media(max-width:990px){body aside nav:has(#cutOpen){gap:8px}body aside:has(#cutOpen){gap:13px}body aside:has(#cutOpen) button.brand{font-size:22px;gap:5px}}
+@media(min-width:900px) and (max-width:949px){body aside:has(#cutOpen) button.brand{font-size:0;gap:0}}
+@media(max-width:840px){body aside:has(#cutOpen) button.brand{font-size:0;gap:0}body aside nav:has(#cutOpen){gap:7px}body aside:has(#cutOpen){gap:9px}}
+@media(max-width:778px){html body:has(#cutOpen) header:has(#linkApps){width:121px;gap:4px}body:has(#cutOpen) #linkApps{padding-inline:7px}body:has(#cutOpen) #linkApps img:not(:first-child){display:none}}
+html.rcWithin{overflow:hidden!important;scrollbar-gutter:auto!important}
+#cutRoom{--ink:#21221e;--paper:#f8f7f1;--hair:#d8d7ce;position:fixed;inset:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;min-width:0;overflow:hidden;border:0;border-radius:0;padding:0;background:var(--paper);color:var(--ink);box-shadow:none;transform:none;animation:none;font:14px/1.45 "Segoe UI","Microsoft YaHei UI",sans-serif}
+#cutRoom::backdrop{background:var(--paper)}
+#cutRoom[open]{display:flex;flex-direction:column}
+#cutRoom:not([open]),#cutRoom [hidden]{display:none!important}
+#cutRoom .rcTop{display:flex;align-items:center;flex-shrink:0;gap:10px;padding:0 17px;height:49px;border-bottom:1px solid var(--hair);background:var(--paper);white-space:nowrap}
+#cutRoom button{font:inherit;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:6px 11px;border:1px solid transparent;background:none;color:var(--ink);height:32px;min-width:0;border-radius:7px;cursor:pointer;white-space:nowrap;transition:background .14s}
+#cutRoom .rcTop b{font-size:16px;letter-spacing:-.4px;margin-left:3px;padding-left:19px;border-left:1px solid var(--hair)}
+#cutRoom button:hover{background:#e9e7df}
+#cutRoom button:focus-visible{outline:2px solid #b74216;outline-offset:2px}
+#cutRoom #cutBack{margin-left:-9px;font-weight:500}
+#cutRoom #cutInfo{padding:0;width:30px;color:#636359}
+#cutRoom #cutHold,#cutRoom #cutFocus{border:1px solid #cccabe;border-radius:22px;font-size:13px}
+#cutRoom #cutFocus{background:#20201e;color:white}
+#cutRoom #cutFocus:hover{background:#413f3a}
+#cutRoom .rcCredit{color:#737267;font-size:12px;margin-left:1px}
+#cutRoom .rcGap{flex:auto}
+#cutState{display:flex;align-items:center;gap:8px;font-size:13px;color:#656459;margin-right:3px}
+#cutState i{height:7px;width:7px;background:#97968c;border-radius:50%}
+#cutState[data-kind=live] i{background:#23825d;box-shadow:0 0 0 3px #23825d16}
+#cutState[data-kind=wait] i{background:#ee5b1b}
+#cutGuide{position:absolute;z-index:5;right:15px;top:44px;text-align:left;width:335px;padding:21px 23px;background:#fffef9;box-shadow:0 8px 28px #28241222;border:1px solid #deddd4;border-radius:12px;font-size:13px;line-height:1.65}
+#cutGuide p{margin:9px 0;color:#54544e}
+#cutGuide small{display:block;border-top:1px solid var(--hair);margin-top:13px;padding-top:12px;color:#77766e;font-size:12px}
+#cutRoom .rcStage{position:relative;flex:1;overflow:hidden;min-height:0}
+#cutRoom iframe,#cutCover{position:absolute;inset:0;width:100%;height:100%;background:#f8f7f2;display:block;padding:0;border:0}
+#cutCover{z-index:2;display:grid;place-items:center;text-align:center}
+#cutCover div{display:flex;flex-direction:column;align-items:center;max-width:410px;gap:9px}
+#cutCover i{width:28px;height:28px;border:3px solid #e2e0d6;border-top-color:#f1521e;border-radius:50%;animation:rc-spin .9s linear infinite;margin-bottom:13px}
+#cutCover b{font-size:20px}
+#cutCover span{color:#737166}
+#cutCover button{margin-top:12px;background:#23231f;color:#fff;padding:0 19px;border-radius:24px}
+#cutCover button:hover{background:#41413a}
+#cutCover[data-mode=error] i{display:none}
+@keyframes rc-spin{to{transform:rotate(360deg)}}
+@media(max-height:680px){#cutRoom .rcTop{height:41px}}
+@media(max-width:850px){#cutRoom .rcCredit{display:none}#cutRoom .rcTop{padding:0 11px;gap:7px}}
+@media(prefers-reduced-motion:reduce){#cutCover i{animation:none}}
+
+#cutRoom #cutLibrary{font-size:13px;color:#47473f;gap:6px}
+#cutLibrary:before{content:"";display:block;width:14px;height:11px;border:1.4px solid currentColor;border-radius:2px;box-shadow:inset 0 2px 0 #eb6b36}
+#cutRoom .rcTop{white-space:nowrap}
+@media(max-width:900px){#cutRoom .rcCredit{display:none}#cutRoom .rcTop{gap:5px}}
+@media(max-width:770px){#cutRoom .rcTop{gap:2px}#cutRoom .rcTop b{font-size:14px;padding-left:10px}#cutRoom .rcTop button{padding-inline:8px}#cutState{font-size:12px}}

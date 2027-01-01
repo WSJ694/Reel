@@ -5,22 +5,28 @@ import hashlib
 import io
 import json
 import os
+import platform
+import sys
 import shutil
 import subprocess
 import tempfile
 import zipfile
 
-VERSION = '2.1.6'
+VERSION = '2.1.7'
 MAN = '程序/发布清单.json'
 ROOT = Path.home()/'Library/Application Support/Reel'
 DATA = ROOT/'Workspace'
 DEST = ROOT/'Versions'/VERSION
 HERE = Path(__file__).resolve().parent
 INDEX = 'Reel-2.1.4-Full.json'
-PATCH = 'Reel-2.1.6-update.zip'
+PATCH = 'Reel-2.1.7-update.zip'
 KEY = '技能/make-vertical-tutorial/'
 SKIP = ('Reel.exe', '程序/Desk.dll', '程序/WebView2Loader.dll',
-        '程序/Microsoft.Web.WebView2.', '程序/python/', '程序/node/')
+        '程序/Microsoft.Web.WebView2.', '程序/python/', '程序/node/',
+        '程序/剪辑台/node_modules/openfilm/src/hevc-index.win32-x64.node',
+        '程序/剪辑台/node_modules/openfilm/src/native-compose/openfilm-compose.exe',
+        '程序/剪辑台/node_modules/openfilm/src/native-preview/openfilm-preview.exe',
+        '程序/剪辑台/node_modules/openfilm/src/native-grade/openfilm-grade.exe')
 def digest(path):
     with path.open('rb') as f:
         return hashlib.file_digest(f, 'sha256').hexdigest()
@@ -139,6 +145,27 @@ def unpack(files,cfg,patch,out,notify):
             notify(100, '安装校验完成')
             return len(included)
 
+def install_node(directory,dest,cpu=None):
+    cpu=cpu or platform.machine()
+    if cpu not in ('arm64','x86_64'):
+        raise ValueError('无法识别本机处理器。')
+    source=directory/('node-'+cpu)
+    expected=source.with_suffix('.sha256').read_text('ascii').strip()
+    target=dest/'程序/node/node'
+    if any(p.is_symlink() for p in (dest,dest/'程序',target.parent,target)):
+        raise ValueError('剪辑运行库位置不正确。')
+    if target.is_file() and digest(target)==expected:
+        target.chmod(0o755)
+        return
+    target.parent.mkdir(parents=True,exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=target.parent) as tmp:
+        candidate=Path(tmp)/'node'
+        shutil.copyfile(source,candidate)
+        if digest(candidate)!=expected:
+            raise ValueError('内置 Node 校验未通过。')
+        candidate.chmod(0o755)
+        candidate.replace(target)
+
 def install(directory=HERE, dest=DEST, local=None, notify=lambda n,t:None):
     cfg=json.loads((directory/INDEX).read_text('utf-8'))
     patch=directory/PATCH
@@ -147,6 +174,7 @@ def install(directory=HERE, dest=DEST, local=None, notify=lambda n,t:None):
     signature=digest(patch)
     stamp=dest/'.installed'
     if stamp.exists() and stamp.read_text('utf-8')==signature and (dest/MAN).is_file():
+        if sys.platform=='darwin':install_node(directory,dest)
         return dest
     if dest.exists():
         raise ValueError('检测到同名的其他安装目录。已保留原文件，请在访达移走该安装目录后重试。')
@@ -156,6 +184,7 @@ def install(directory=HERE, dest=DEST, local=None, notify=lambda n,t:None):
         temp=Path(t)/'Reel'
         temp.mkdir()
         unpack(files,cfg,patch,temp,notify)
+        if sys.platform=='darwin':install_node(directory,temp)
         (temp/'.installed').write_text(signature,'utf-8')
         temp.rename(dest)
     if not offline:

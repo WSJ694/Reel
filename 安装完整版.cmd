@@ -10,7 +10,7 @@ if not exist "%CSC%" (
   exit /b 1
 )
 if not exist dist mkdir dist
-"%CSC%" /nologo /t:winexe /platform:x64 /codepage:65001 /utf8output /optimize+ /debug- /r:System.Drawing.dll /r:System.Windows.Forms.dll /r:System.IO.Compression.dll /r:System.Web.Extensions.dll /win32icon:desktop\FrameDesk.ico /win32manifest:desktop\desktop.manifest /resource:distribution\Reel-2.1.4-Full.json,reel.index /resource:distribution\Reel-2.1.6-update.zip,reel.update /resource:installer\fangmu.py,reel.fang /resource:installer\Fangmu.cmd,reel.cmd /out:dist\Install-Reel.exe installer\Install.cs installer\Setup.cs
+"%CSC%" /nologo /t:winexe /platform:x64 /codepage:65001 /utf8output /optimize+ /debug- /r:System.Drawing.dll /r:System.Windows.Forms.dll /r:System.IO.Compression.dll /r:System.Web.Extensions.dll /win32icon:desktop\FrameDesk.ico /win32manifest:desktop\desktop.manifest /resource:distribution\Reel-2.1.4-Full.json,reel.index /resource:distribution\Reel-2.1.7-update.zip,reel.update /resource:installer\fangmu.py,reel.fang /resource:installer\Fangmu.cmd,reel.cmd /out:dist\Install-Reel.exe installer\Install.cs installer\Setup.cs
 if errorlevel 1 (
   echo 编译失败，请检查是否完整解压源码。
   pause

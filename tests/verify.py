@@ -18,10 +18,10 @@ def sha(path):
 def verify(root):
     root = root.resolve()
     index = root / "程序/发布清单.json"
-    expected = ("28db21f2fb278c15c6ed53ea2cbe2009181b96d68d8f93fa8fe126d2c16ba349" if not (root/"Reel.exe").exists() else
-                "9c3aedb5d888b72e2d27fab11039cac3893ae967c03bf0c31e13b75499a15abd")
+    expected = ("5f5119385f898e885ee69790852b5b7bb97106387206d65dcce88177932f8881" if not (root/"Reel.exe").exists() else
+                "f9a8f1b2faa29d5bfa217b6992192f474429fd374b0a17f4e1056f77adf19167")
     if sha(index) != expected:
-        raise SystemExit("发行清单与 2.1.6 四库版不一致。")
+        raise SystemExit("发行清单与 2.1.7 四库版不一致。")
     rows = json.loads(index.read_text(encoding="utf-8-sig"))
     # 每个父目录只检查一次。只遍历可信清单列出的路径，不进入用户工作区。
     def regular(p,folder=False):

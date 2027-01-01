@@ -73,7 +73,7 @@ def dispatch(op,data,**options):
     result=worker.handle(dict(op=op,data=data,**options))
     if op=='init':
         previews(result['files'])
-    elif op=='materials':previews(result)
+    elif op=='materials' and isinstance(result,list):previews(result)
     elif op in ('import','remove'):
         previews(result['items'])
         if op=='remove' and isinstance(data,str) and len(data)==30 and data.startswith('local-') and data[6:].isalnum():
@@ -120,6 +120,9 @@ class ReelDelegate(F.NSObject, protocols=[objc.protocolNamed(name) for name in (
         self.closing=False
         self.ready=False
         self.web=None
+        self.editor=None
+        self.cutTop=49
+        self.turn=0
         self.jobs=concurrent.futures.ThreadPoolExecutor(max_workers=1)
         style=(A.NSWindowStyleMaskTitled|A.NSWindowStyleMaskClosable|A.NSWindowStyleMaskMiniaturizable|A.NSWindowStyleMaskResizable)
         self.window=A.NSWindow.alloc().initWithContentRect_styleMask_backing_defer_(
@@ -168,22 +171,97 @@ class ReelDelegate(F.NSObject, protocols=[objc.protocolNamed(name) for name in (
             size=self.window.screen().visibleFrame().size
             self.window.setContentMinSize_(F.NSMakeSize(min(790,size.width-20),min(566,size.height-56)))
             self.window.setContentSize_(F.NSMakeSize(min(1540,size.width*.93),min(970,size.height*.89)))
-            self.window.setContentView_(self.web)
+            self.content=A.NSView.alloc().initWithFrame_(self.window.contentView().bounds())
+            self.web.setFrame_(self.content.bounds())
+            self.web.setAutoresizingMask_(A.NSViewWidthSizable|A.NSViewHeightSizable)
+            self.content.addSubview_(self.web)
+            self.window.setContentView_(self.content)
             self.window.center()
             self.web.loadFileURL_allowingReadAccessToURL_(url(DATA/'Reel.html'),url(ROOT))
         except Exception as e:
             alert('工作台未能打开',str(e))
             self.quit()
 
+    # Studio uses first-party, HTTP-only local cookies. A cross-site file: iframe loses
+    # WebSocket authentication in WebKit. Keep a sibling view in the same window.
+    @objc.python_method
+    def layoutEditor(self):
+        if self.editor is None:return
+        bounds=self.content.bounds()
+        height=max(0,bounds.size.height-self.cutTop)
+        self.editor.setFrame_(F.NSMakeRect(0,0,bounds.size.width,height))
+
+    def windowDidResize_(self,note):
+        if getattr(self,'editor',None) is not None:self.layoutEditor()
+
+    @objc.python_method
+    def editorControl(self,data):
+        if not isinstance(data,dict):return
+        kind=data.get('type')
+        if kind=='load':
+            import reel_studio
+            engine=reel_studio.desk
+            if type(data.get('turn'))!=int or not engine.alive() or not engine.origin or data.get('url')!=engine.open_url:return
+            if self.editor is not None:
+                self.editor.stopLoading()
+                self.editor.setNavigationDelegate_(None)
+                self.editor.configuration().userContentController().removeScriptMessageHandlerForName_('cut')
+                self.editor.removeFromSuperview()
+            self.editorOrigin=engine.origin
+            self.editorChildren=engine.children
+            self.turn=data['turn']
+            cfg=W.WKWebViewConfiguration.alloc().init()
+            cfg.setMediaTypesRequiringUserActionForPlayback_(0)
+            cfg.userContentController().addScriptMessageHandler_name_(self,'cut')
+            self.editor=W.WKWebView.alloc().initWithFrame_configuration_(F.NSMakeRect(0,0,960,580),cfg)
+            self.editor.setNavigationDelegate_(self)
+            self.editor.setUIDelegate_(self)
+            self.content.addSubview_(self.editor)
+            self.layoutEditor()
+            self.editor.setHidden_(True)
+            self.editor.loadRequest_(F.NSURLRequest.requestWithURL_(F.NSURL.URLWithString_(engine.open_url)))
+        elif kind=='layout':
+            self.cutTop=min(72,max(34,int(data.get('offset',49))))
+            if self.editor is None:return
+            self.layoutEditor()
+            show=data.get('visible') is True
+            self.editor.setHidden_(not show)
+            if show:self.window.makeFirstResponder_(self.editor)
+            else:self.window.makeFirstResponder_(self.web)
+        elif self.editor is not None and kind in ('library','hide','ping'):
+            packet=json.dumps(dict(type=kind,**{'from':'reel-host-v1'}))
+            self.editor.evaluateJavaScript_completionHandler_('window.postMessage('+packet+',location.origin)',None)
+
+    @objc.python_method
+    def tellHost(self,payload):
+        js='window.ReelMacCut.receive('+str(self.turn)+','+json.dumps(payload,ensure_ascii=True)+')'
+        self.web.evaluateJavaScript_completionHandler_(js,None)
+
+    @objc.python_method
+    def origin(self,u):
+        if not u or str(u.scheme())!='http' or str(u.host())!='127.0.0.1' or not u.port():return None
+        return 'http://127.0.0.1:'+str(int(u.port()))
+
     def webView_decidePolicyForNavigationAction_decisionHandler_(self,view,action,reply):
         u=action.request().URL()
+        if view==self.editor:
+            target=action.targetFrame()
+            allow=False
+            if target is not None:
+                if target.isMainFrame():allow=self.origin(u)==self.editorOrigin
+                else:allow=self.origin(u) in self.editorChildren or str(u.scheme()) in ('blob','about','data')
+            reply(W.WKNavigationActionPolicyAllow if allow else W.WKNavigationActionPolicyCancel)
+            return
         page=u.isFileURL() and Path(str(u.path())).resolve()==(DATA/'Reel.html').resolve()
         reply(W.WKNavigationActionPolicyAllow if page else W.WKNavigationActionPolicyCancel)
 
     def webView_didFinishNavigation_(self,view,nav):
-        self.ready=True
+        if view==self.web:self.ready=True
 
     def webView_didFailProvisionalNavigation_withError_(self,view,nav,error):
+        if view!=self.web:
+            if view==self.editor and int(error.code())!=-999:self.tellHost({'from':'reel-editor-v1','type':'unavailable'})
+            return
         alert('无法读取工作台',error.localizedDescription())
         self.quit()
 
@@ -207,6 +285,15 @@ class ReelDelegate(F.NSObject, protocols=[objc.protocolNamed(name) for name in (
     def userContentController_didReceiveScriptMessage_(self,controller,message):
         frame=message.frameInfo()
         if not frame.isMainFrame() or not self.web:return
+        if str(message.name())=='cut':
+            if self.editor is None or message.webView()!=self.editor or self.origin(self.editor.URL())!=self.editorOrigin:return
+            try:
+                value=json.loads(str(message.body()))
+                if value.get('from')=='reel-editor-v1' and value.get('type') in ('back','activity','pong','ready','view'):
+                    self.tellHost(value)
+            except (ValueError,TypeError,AttributeError):pass
+            return
+        if str(message.name())!='reel' or message.webView()!=self.web:return
         u=self.web.URL()
         if not u or not u.isFileURL() or Path(str(u.path())).resolve()!=(DATA/'Reel.html').resolve():return
         serial=0
@@ -217,6 +304,9 @@ class ReelDelegate(F.NSObject, protocols=[objc.protocolNamed(name) for name in (
             op=req['op']
             data=req.get('data')
             opts={}
+            if op=='cutControl':
+                self.editorControl(data)
+                return
             if op=='flushed' and self.closing:
                 self.quit()
                 return
@@ -263,6 +353,7 @@ class ReelDelegate(F.NSObject, protocols=[objc.protocolNamed(name) for name in (
     @objc.python_method
     def quit(self):
         self.done=True
+        if 'reel_studio' in sys.modules:sys.modules['reel_studio'].desk.stop()
         A.NSApplication.sharedApplication().terminate_(None)
 
     @objc.python_method
@@ -282,6 +373,7 @@ class ReelDelegate(F.NSObject, protocols=[objc.protocolNamed(name) for name in (
             return False
         if not self.closing:
             self.closing=True
+            if self.editor is not None:self.editorControl({'type':'hide'})
             self.web.evaluateJavaScript_completionHandler_('window.FrameDesk && window.FrameDesk.close()',None)
             AppHelper.callLater(5.0,self.lastcheck)
         return False

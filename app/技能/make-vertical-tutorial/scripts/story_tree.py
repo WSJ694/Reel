@@ -384,6 +384,12 @@ def sync(d,status=None,todo=None,branch=None,decision=None,*,title=None,previous
         db[id]=book
         if renamed:save_manual_locked(renamed)
         put(HOME/'项目索引.json',encode(db));publish(db)
+    if mode=='resume':
+        try:
+            import reel_cut
+            reel_cut.activate(d,create=True)
+        except (OSError,ValueError,KeyError,ImportError) as e:
+            print('本期已恢复，剪辑台待核对。',e)
     return book
 
 # 工作台的独立选材只从本机已落盘的版本读取。以下函数不调用任何素材命令。

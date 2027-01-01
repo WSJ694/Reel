@@ -1,10 +1,10 @@
 # 安装、校验与开发
 
-Windows 请下载 [Install-Reel.exe](https://github.com/WSJ694/Reel/releases/download/v2.1.6/Install-Reel.exe)。安装器内嵌[固定分段清单](../distribution/Reel-2.1.4-Full.json)，不需要 Git、GitHub 登录或另装 Python。两端暂未签商业证书，请从本仓库下载并先核验文件。
+Windows 请下载 [Install-Reel.exe](https://github.com/WSJ694/Reel/releases/download/v2.1.7/Install-Reel.exe)。安装器内嵌[固定分段清单](../distribution/Reel-2.1.4-Full.json)，不需要 Git、GitHub 登录或另装 Python。两端暂未签商业证书，请从本仓库下载并先核验文件。
 
-Mac 请下载 [Reel-macOS.zip](https://github.com/WSJ694/Reel/releases/download/v2.1.6/Reel-macOS.zip)，内含 Apple 芯片和 Intel 版解释器。解压后将 Reel.app 放入「应用程序」，在访达打开。Mac 是未经 Apple 公证、尚未在实机验收的预览版。[初次使用说明](guide.md)列出了限制。
+Mac 请下载 [Reel-macOS.zip](https://github.com/WSJ694/Reel/releases/download/v2.1.7/Reel-macOS.zip)，要求 macOS 13.5 或以上，内含 Apple 芯片和 Intel 的 Python 与 Node.js 运行库。解压后将 Reel.app 放入「应用程序」，在访达打开。Mac 是未经 Apple 公证、尚未在实机验收的预览版。[初次使用说明](guide.md)列出了限制。
 
-两端安装器都内含本版[程序与规则更新](../distribution/Reel-2.1.6-update.zip)。大文件复用已有的 57 个固定四库分段。分段名中的 `2.1.4` 是基础数据版本。本次安装会应用 2.1.6 程序、入口、转场手册与检查，Mac 跳过 Windows 运行库。Windows 校验 40,488 个文件，Mac 校验 40,447 个文件，均另附一份校验清单。三种转场方法为文字说明，安装无需私人参考原片。
+两端安装器都内含本版[程序与规则更新](../distribution/Reel-2.1.7-update.zip)。大文件复用已有的 57 个固定四库分段。分段名中的 `2.1.4` 是基础数据版本。本次安装会应用 2.1.7 程序、入口、转场手册与检查，Mac 跳过 Windows 运行库。Windows 校验 43,566 个文件，Mac 校验 43,521 个文件，均另附一份校验清单。三种转场方法为文字说明，安装无需私人参考原片。
 
 在 Mac 终端进入下载目录，核对压缩包的 SHA-256。
 
@@ -12,7 +12,7 @@ Mac 请下载 [Reel-macOS.zip](https://github.com/WSJ694/Reel/releases/download/
 shasum -a 256 Reel-macOS.zip
 ```
 
-Windows 在 PowerShell 中进入下载目录。将下列输出与[发布页校验表](https://github.com/WSJ694/Reel/releases/download/v2.1.6/SHA256SUMS.txt)中同名文件一行比较。
+Windows 在 PowerShell 中进入下载目录。将下列输出与[发布页校验表](https://github.com/WSJ694/Reel/releases/download/v2.1.7/SHA256SUMS.txt)中同名文件一行比较。
 
 ```powershell
 Get-FileHash -Algorithm SHA256 -LiteralPath '.\Install-Reel.exe'
@@ -28,7 +28,7 @@ Get-FileHash -Algorithm SHA256 -LiteralPath '.\Install-Reel.exe'
 
 ## 离线安装与命令行
 
-从[基础资源发行页](https://github.com/WSJ694/Reel/releases/tag/v2.1.4-full)只取原名为 `.001` 至 `.057` 的全部 57 个分段。配套使用[本版 Windows 安装器](https://github.com/WSJ694/Reel/releases/download/v2.1.6/Install-Reel.exe)或[本版 Mac 压缩包](https://github.com/WSJ694/Reel/releases/download/v2.1.6/Reel-macOS.zip)。校验值见[本版校验表](https://github.com/WSJ694/Reel/releases/download/v2.1.6/SHA256SUMS.txt)。
+从[基础资源发行页](https://github.com/WSJ694/Reel/releases/tag/v2.1.4-full)只取原名为 `.001` 至 `.057` 的全部 57 个分段。配套使用[本版 Windows 安装器](https://github.com/WSJ694/Reel/releases/download/v2.1.7/Install-Reel.exe)或[本版 Mac 压缩包](https://github.com/WSJ694/Reel/releases/download/v2.1.7/Reel-macOS.zip)。校验值见[本版校验表](https://github.com/WSJ694/Reel/releases/download/v2.1.7/SHA256SUMS.txt)。
 
 - Mac 把所有分段放入 `~/Downloads/ReelFiles`，再打开 `Reel.app`。不需要事先拼接。
 - Windows 将本版安装器与这些分段放在同一目录，双击安装器，或使用下列命令只安装四库。
@@ -55,7 +55,7 @@ python3 -B macos/build.py
 
 ```sh
 py="$HOME/Library/Application Support/Reel/Runtime/3.13.18-215-$(uname -m)/python/bin/python3.13"
-root="$HOME/Library/Application Support/Reel/Versions/2.1.6"
+root="$HOME/Library/Application Support/Reel/Versions/2.1.7"
 "$py" -B tests/verify.py "$root"
 "$py" -B tests/smoke.py "$root"
 "$py" -I -B "$root/技能/make-vertical-tutorial/scripts/test_continuity.py"
@@ -72,7 +72,7 @@ python -B -X utf8 build.py
 
 输出在 `dist\Install-Reel.exe`。重新编译会更改可执行文件的构建信息，官方安装器校验值仅适用于发布的原文件。
 
-重新生成更新包时，在 Windows 使用 `python installer/pack_update.py 根目录`。根目录需指向原始 2.1.4 安装目录或原始四库 ZIP。源文件由[更新清单](../distribution/update-files.txt)限定。重新编译启动器后文件摘要会改变，应同步更新两端校验值并重新测试。正式发布包的校验值仅适用于相应发布文件。
+重新生成更新包时，在 Windows 使用 `python installer/pack_update.py 根目录`。根目录需指向原始 2.1.4 安装目录或原始四库 ZIP。需要 npm。安装脚本按锁文件执行 `npm ci --ignore-scripts`，仅收集剪辑运行依赖，排除示例视频。Mac 另校验对应架构的 Node.js 可执行文件。工作台源文件由[更新清单](../distribution/update-files.txt)限定。重新编译启动器后文件摘要会改变，应同步更新两端校验值并重新测试。正式发布包的校验值仅适用于相应发布文件。
 
 ### 修改桌面端
 
@@ -92,6 +92,7 @@ python -B -X utf8 build_app.py "D:\Apps\Reel" "D:\ReelDev"
 python -B -X utf8 tests/verify.py "D:\Apps\Reel"
 python -B -X utf8 tests/smoke.py "D:\Apps\Reel"
 python -B -X utf8 tests/smoke.py "D:\Apps\Reel" --all
+python -B -X utf8 tests/editor.py "D:\Apps\Reel"
 ```
 
 `--all` 会逐一取用 1,141 个条目，临时目录建议另留 2 GB。通过表示能获取实际文件及来源记录。商业使用、每个工程的渲染和第三方模型读取结果还需要单独核实。

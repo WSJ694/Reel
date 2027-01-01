@@ -254,6 +254,12 @@ def start(d, key, parts, live=False, ratio=None, draft=None, *, title=None, draf
     print("先读 references/七课应用.md。用 video_lab.py 选动作与时码。口播设置填有无口播、粗剪和成片各自的 [[起秒,止秒],…] 或对齐过的 SRT 路径。导出后用 voice_match.py check，偏响目标约 −9.4 LUFS，真峰值 ≤ −1 dBTP。")
     show(d,cfg,parts,1)
     story_tree.sync(d)
+    # Only a formal start with a fresh project and confirmed ratio reaches this point.
+    try:
+        import reel_cut
+        reel_cut.activate(d,create=True)
+    except (OSError,ValueError,KeyError,ImportError) as e:
+        print('本期记录已保存，剪辑台待核对。',e)
 
 
 def summary(d, cfg, parts):

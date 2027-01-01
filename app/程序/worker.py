@@ -63,6 +63,11 @@ def init():
         if not LIVE and name in ('tree-projects.js','memory.js') and (HOME/'assets'/name).is_file():p=HOME/'assets'/name
         if p.is_file():page=page.replace('"assets/'+name+'"','"'+html.escape(p.as_uri())+'"')
     page=page.replace('"assets/','"'+html.escape((WEB/'assets').as_uri())+'/')
+    if (BIN/'剪辑台/studio.mjs').is_file():
+        page=page.replace("connect-src 'none';", "connect-src 'none'; frame-src http://127.0.0.1:*;")
+        local=html.escape((WEB/'assets').as_uri())
+        page=page.replace('</head>',f'<link rel="stylesheet" href="{local}/cut-room.css"></head>')
+        page=page.replace('</body>',f'<script src="{local}/cut-room.js"></script></body>')
     st.put(HOME/'Reel.html',page)
     update_reading()
     return {'personal':True,'platform':sys.platform,'python':sys.executable,'owner':bool(LIVE),'root':str(ROOT),'base':ROOT.as_uri()+'/', 'state':(DATA if LIVE else HOME).as_uri()+'/', 'assets':(WEB/'assets').as_uri()+'/','previews':(DATA/'assets/previews').as_uri()+'/', 'files':imported(),'takeIds':[x['g']+'|'+x['id'] for x in index() if x.get('take')]}
@@ -112,7 +117,13 @@ def handle(req):
         ans=desk.act(req['data'])
         if req['data'].get('action')=='save' and not ans.get('conflict'):update_reading()
         return ans
-    if action=='materials':return imported()
+    if action=='materials':
+        # Scoped payload compatible with the existing desktop message allowlist.
+        data=req.get('data')
+        if isinstance(data,dict) and data.get('kind')=='reel-studio':
+            import reel_studio
+            return reel_studio.handle(data)
+        return imported()
     if action in ('import','remove'):
         old=st.read(catalogfile) if catalogfile.exists() else []
         data={k.casefold():k for k in old}
