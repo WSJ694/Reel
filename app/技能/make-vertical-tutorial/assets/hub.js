@@ -28,8 +28,14 @@ for(const x of all){
   if(x.video)x.video=reelLink(x.video);
   if(x.img)x.img=reelLink(x.img);
   if(x.cmd){
+   const env=window.__fdInit;
+   if(env.platform==='darwin'){
+    const quote=v=>"'"+v.replaceAll("'","'\\''")+"'";
+    x.cmd=x.cmd.replace(/^&\s+/,'').replace(/"(\{ROOT\}[^"]+)"/g,(_,v)=>quote(v==='{ROOT}/程序/python/python.exe'?env.python:v.replace('{ROOT}',()=>env.root)));
+   }else{
    const root=window.__fdInit.root.replaceAll('\\','/').replaceAll("'","''");
    x.cmd=x.cmd.replace(/"(\{ROOT\}[^"]+)"/g,(_,s)=>"'"+s.replace('{ROOT}',()=>root)+"'");
+   }
   }
   if(x.g==='原件与工具'&&x.id==='koda')x.links=x.links.filter(([k])=>k!=='原件');
  }
@@ -476,7 +482,14 @@ function fitCards(g){
    }
  }
 }
-const gutterWatch=new ResizeObserver(entries=>{for(const entry of entries)fitCards(entry.target)});
+let layoutFrame=0;
+const gutterWatch=new ResizeObserver(entries=>{
+ if(!entries.some(e=>e.target===lastWall)||layoutFrame)return;
+ layoutFrame=requestAnimationFrame(()=>{
+  layoutFrame=0;
+  if(lastWall?.isConnected)fitCards(lastWall)
+ })
+});
 let lastWall;
 function attachGrid(){
  const g=pageRoot.querySelector('.grid.gallery');
@@ -539,7 +552,7 @@ function details(i){
  const src=x.video?'<video controls playsinline preload="metadata" '+(x.img?'poster="'+esc(x.img)+'"':'')+' src="'+esc(x.video)+'"></video>':x.img?'<img class="preview" alt="本地参考图" src="'+esc(x.img)+'">':(x.g===groups[1]||x.g==='字效'||special(x))?'<div class="gallery inlinePreview"><article class="card" data-i="'+x.i+'"><span class="pic">'+still(x)+'<span class="peek"></span></span></article></div>':'';
  const hints=resourceHints(x),note=hints.length?'<div class="resource-notes">'+hints.map(v=>'<p>'+esc(v)+'</p>').join('')+'</div>':'';
  let cmd=x.cmd||'';
- if(cmd&&(x.g==='Koda 灵感'||x.g==='效果与转场'))cmd=cmd.replace(/ --params$/,'')+' --out ".\\'+x.id.replace(/[^\w.-]/g,'-')+'"';
+ if(cmd&&(x.g==='Koda 灵感'||x.g==='效果与转场'))cmd=cmd.replace(/ --params$/,'') +(window.__fdInit.platform==='darwin'?' --out "./':' --out ".\\')+x.id.replace(/[^\w.-]/g,'-')+'"';
  $('#inside').innerHTML='<h2>'+esc(x.t)+'</h2><p class="lead">'+esc(x.s)+'　'+esc(x.id)+'</p>'+(x.independent?reelPreviewHTML(src):src)+note+deskTree.pinControl(x)+'<div class="actions">'+(x.takeable?'<button class="primary" data-fd="take">'+icon('copy',16)+'取用副本</button>':'')+(cmd?'<button id="copy" class="ghost">'+icon('copy',16)+'复制命令</button>':'')+x.links.filter(([,u])=>/^(file:|https:\/\/)/.test(u)).map(([s,u])=>'<a target="_blank" rel="noopener noreferrer" class="ghost" href="'+esc(u)+'">'+esc(s)+icon('send',14)+'</a>').join('')+'</div>'+(cmd?'<code>'+esc(cmd)+'</code>':'')+'<div class="body">'+body(x)+'</div>';
  if(!doc.open){opener=document.activeElement;doc.showModal()}doc.scrollTop=0;
  filmDesk.lift(i);
@@ -612,7 +625,7 @@ document.addEventListener('keydown',e=>{
  if(doc.open||document.querySelector('dialog[open]')||e.isComposing||e.defaultPrevented)return;
  const writing=e.target.matches('input,textarea,select,[contenteditable=true]');
  if(e.key==='Escape'){if(e.target.id==='q')e.target.blur();if(deskTree.cancel())return;$('aside').classList.remove('show');if(query)go(prev,ruleView);return}
- if((e.key==='/'&&!writing)||e.ctrlKey&&e.key.toLowerCase()==='k'){e.preventDefault();$('#q').select()}
+ if((e.key==='/'&&!writing)||(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#q').select()}
 });
 document.addEventListener('error',e=>{if(e.target.tagName==='IMG'&&e.target.closest('.strip')){e.target.remove();return}if(e.target.tagName==='IMG')e.target.replaceWith(document.createTextNode('本地预览待核'))},true);
 function readRoute(){

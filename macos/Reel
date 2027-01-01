@@ -1,0 +1,27 @@
+#!/bin/bash
+# 从 app 内已校验的原始运行包中安装当前处理器对应的解释器。个人工作区在应用之外。
+set -eu
+umask 077
+unset PYTHONPATH PYTHONHOME FD_DATA FD_LIVE
+here="$(cd "$(dirname "$0")/../Resources" && pwd -P)"
+cd "$here"
+case "$(/usr/bin/uname -m)" in
+  arm64) cpu=arm64 ;;
+  x86_64) cpu=x86_64 ;;
+  *) /usr/bin/osascript -e 'display alert "Reel" message "无法识别 Mac 处理器类型。"' ; exit 1 ;;
+esac
+dest="$HOME/Library/Application Support/Reel/Runtime"
+mkdir -p "$dest"
+version="$dest/3.13.18-215-$cpu"
+py="$version/python/bin/python3.13"
+if [ ! -x "$py" ]; then
+  /usr/bin/shasum -a 256 -c "$cpu.sha256"
+  temp="$(/usr/bin/mktemp -d "$dest/.python.XXXXXXXX")"
+  /usr/bin/tar -xzf "$here/$cpu.tar.gz" -C "$temp"
+  test -x "$temp/python/bin/python3.13"
+  if [ ! -d "$version" ]; then /bin/mv "$temp" "$version"; fi
+fi
+if ! "$py" -I -B -X utf8 "$here/desktop.py"; then
+  /usr/bin/osascript -e 'display alert "Reel" message "启动未完成。请确认安装包完整、磁盘空间充足，并查看系统日志。原工作区已保留。"'
+  exit 1
+fi

@@ -21,7 +21,7 @@ def imported():
     for filename in (st.read(catalogfile) if catalogfile.exists() else []):
         if not isinstance(filename,str):continue
         p=Path(filename)
-        if not p.is_absolute() or len(p.drive)!=2 or p.suffix.lower() not in FORMATS:continue
+        if not p.is_absolute() or (os.name=="nt" and len(p.drive)!=2) or p.suffix.lower() not in FORMATS:continue
         movie=p.suffix.lower() in MOVIES
         key='local-'+hashlib.sha256(str(p).casefold().encode()).hexdigest()[:24]
         found=p.is_file()
@@ -65,7 +65,7 @@ def init():
     page=page.replace('"assets/','"'+html.escape((WEB/'assets').as_uri())+'/')
     st.put(HOME/'Reel.html',page)
     update_reading()
-    return {'personal':True,'owner':bool(LIVE),'root':str(ROOT),'base':ROOT.as_uri()+'/', 'state':(DATA if LIVE else HOME).as_uri()+'/', 'assets':(WEB/'assets').as_uri()+'/','previews':(DATA/'assets/previews').as_uri()+'/', 'files':imported(),'takeIds':[x['g']+'|'+x['id'] for x in index() if x.get('take')]}
+    return {'personal':True,'platform':sys.platform,'python':sys.executable,'owner':bool(LIVE),'root':str(ROOT),'base':ROOT.as_uri()+'/', 'state':(DATA if LIVE else HOME).as_uri()+'/', 'assets':(WEB/'assets').as_uri()+'/','previews':(DATA/'assets/previews').as_uri()+'/', 'files':imported(),'takeIds':[x['g']+'|'+x['id'] for x in index() if x.get('take')]}
 def clone(src,target):
     if not src.resolve().is_relative_to(ROOT) or not src.is_dir():raise ValueError('目录不可用，请检查是否已完整解压。')
     shutil.copytree(src,target,ignore=shutil.ignore_patterns('__pycache__','.git','node_modules'))
@@ -90,7 +90,7 @@ def take(info,folder):
         elif group in ('Koda 灵感','效果与转场','MotionFace'):
             action={'Koda 灵感':'koda','效果与转场':'fx','MotionFace':'mf'}[group]
             call=[sys.executable,'-B','-X','utf8',str(WEB/'scripts/studio.py'),action,ident,'--out',str(temp)]
-            run=subprocess.run(call,capture_output=True,encoding='utf8',errors='replace',cwd=WEB,timeout=40,creationflags=0x08000000)
+            run=subprocess.run(call,capture_output=True,encoding='utf8',errors='replace',cwd=WEB,timeout=40,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
             if run.returncode!=0 or not temp.is_dir():
                 raise ValueError('未能取用，请核对完整安装。'+(run.stderr or run.stdout)[-160:])
         elif group=='E 盘源码':
@@ -119,7 +119,7 @@ def handle(req):
         if action=='import':
             for k in req['files']:
                 p=Path(k)
-                if p.is_absolute() and len(p.drive)==2 and p.suffix.lower() in FORMATS and p.is_file():data[str(p).casefold()]=str(p)
+                if p.is_absolute() and (os.name!="nt" or len(p.drive)==2) and p.suffix.lower() in FORMATS and p.is_file():data[str(p).casefold()]=str(p)
         else:
             key=req['data']
             if any('我的素材|'+key in a for b in (st.manual().get('data') or {}).get('books',[]) for a in b['pins'].values()):

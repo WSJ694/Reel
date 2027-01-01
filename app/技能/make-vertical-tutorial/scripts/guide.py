@@ -485,7 +485,7 @@ def main():
         parser.error("--ratio 只用于 start，续做按本期已确认的画幅核对。")
     if args.action=="opening":
         if args.work or args.number is not None or args.live_phone:
-            parser.error("opening 只读开场原文，无需项目目录、段号或录机参数。")
+            parser.error("opening 只读开场与视觉锚点原文，无需项目目录、段号或录机参数。")
         opening5.show()
         return
     if args.action=="device":

@@ -30,12 +30,18 @@ def put(file,txt):
     finally:temp.unlink(missing_ok=True)
 @contextlib.contextmanager
 def lock():
-    import msvcrt
     HOME.mkdir(exist_ok=True,parents=True)
     with (HOME/'.lock').open('a+b') as fp:
-        fp.seek(0);msvcrt.locking(fp.fileno(),msvcrt.LK_LOCK,1)
-        try:yield
-        finally:fp.seek(0);msvcrt.locking(fp.fileno(),msvcrt.LK_UNLCK,1)
+        if os.name == 'nt':
+            import msvcrt
+            fp.seek(0);msvcrt.locking(fp.fileno(),msvcrt.LK_LOCK,1)
+            try:yield
+            finally:fp.seek(0);msvcrt.locking(fp.fileno(),msvcrt.LK_UNLCK,1)
+        else:
+            import fcntl
+            fcntl.flock(fp,fcntl.LOCK_EX)
+            try:yield
+            finally:fcntl.flock(fp,fcntl.LOCK_UN)
 
 def js(name,obj):
     raw=json.dumps(obj,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c').replace('\u2028',r'\u2028').replace('\u2029',r'\u2029')
@@ -495,7 +501,7 @@ def catalog(resolve_uids=None):
         for name in files if isinstance(files,list) else []:
             if not isinstance(name,str):continue
             p=Path(name)
-            if not p.is_absolute() or len(p.drive)!=2 or p.suffix.lower() not in {'.mp4','.webm','.m4v','.png','.jpg','.jpeg','.webp','.gif','.bmp','.avif'}:continue
+            if not p.is_absolute() or (os.name=="nt" and len(p.drive)!=2) or p.suffix.lower() not in {'.mp4','.webm','.m4v','.png','.jpg','.jpeg','.webp','.gif','.bmp','.avif'}:continue
             try:
                 if not p.is_file():continue
             except (OSError,ValueError):continue
@@ -546,8 +552,9 @@ def selection(m,b,page=1,detail=False,version=None):
             links=list(x.get('links',[]))+[('预览',x.get('video'))]
             for name,url in links:
                 if not url or not url.startswith('file:///'):continue
-                path=unquote(urlsplit(url).path).lstrip('/')
-                if re.match(r'^[A-Za-z]:/',path):lines.append('     '+name+'　'+path)
+                path=unquote(urlsplit(url).path)
+                if os.name=='nt':path=path.lstrip('/')
+                if Path(path).is_absolute():lines.append('     '+name+'　'+path)
     if page<pages:lines.append(f"本次尚未读完。继续读 story_tree.py materials {'项目目录' if label=='本期' else '--draft '+b['id']} --page {page+1} --version {stamp}"+(' --detail' if detail else ''))
     return '\n'.join(lines)
 

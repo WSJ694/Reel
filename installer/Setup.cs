@@ -49,7 +49,7 @@ sealed class Setup : Form {
         FormBorderStyle=FormBorderStyle.FixedSingle;MaximizeBox=false;
         BackColor=paper;
         Caption(new Label(),"Reel",28,12,145,69,Face(33,true),ink);
-        Caption(new Label(),"四库完整版    /    2.1.4",179,30,380,42,Face(13,true),orange);
+        Caption(new Label(),"四库完整版    /    2.1.5",179,30,380,42,Face(13,true),orange);
         Caption(new Label(),"1,083 项素材     ·     51 项制作要求     ·     56 个技能     ·     2 套工具",32,84,555,31,Face(11,true),ink);
         Caption(new Label(),source==null?"从 GitHub 下载 5.71 GB，建议预留 13 GB。可中断续传。":"已在旁边找到分段，将在本机校验并安装。",32,117,548,25,Face(9.7F,false),ink);
         fang.Text="同时准备方木渲染依赖    +135 MB   ·   GitHub 和 npm";
@@ -57,7 +57,7 @@ sealed class Setup : Form {
         fang.Checked=source==null;
         Controls.Add(fang);
         Caption(location,"安装位置    /    在所选目录下新建 Reel 文件夹",32,184,552,25,Face(9.6F,false),ink);
-        folder.Text=preferred??Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),@"Programs\Reel-2.1.4-Full");
+        folder.Text=preferred??Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),@"Programs\Reel-2.1.5-Full");
         folder.SetBounds(32,219,439,30);folder.Font=Face(10.5F,false);Controls.Add(folder);
         ActionButton(select,"选择目录",481,213,91,false);
         select.Click+=delegate {

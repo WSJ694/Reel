@@ -3,7 +3,7 @@ import sys as _fd_sys
 from pathlib import Path as _fd_Path
 _fd_sys.path.insert(0,str(_fd_Path(__file__).resolve().parent))
 import fd_paths as FD
-import hashlib,json,math
+import hashlib,json,math,re,unicodedata
 from pathlib import Path
 import supervision as sv
 def init(n):
@@ -11,6 +11,37 @@ def init(n):
         n.setdefault(k,{}).setdefault('连续性与模板',dict(画面分界帧=[],逐处交接=[],已核镜内换画面=None,动画区间=[],超标优化=''))
 def need(c,msg):
     if not c:raise ValueError('转场与模板 · '+msg)
+# 只拒绝空记录、明显的替代手法与不可能的时间范围。画面质量须看实物。
+_EMPTY_TRANSITION=re.compile(
+    r'(?:待补(?:充|齐)?|待核(?:对)?|同上|无|没有|暂无|已(?:看过|完成|处理|确认|检查|核实|通过)|'
+    r'检查通过|无硬切|无跳切|(?:非常|很|足够)?(?:丝滑|顺滑|顺畅|流畅|平滑|自然|连贯|连续)(?:过渡|衔接|转场)?|'
+    r'视觉锚点|过渡帧|中间状态|过渡动画|转场动画|上一画面|下一画面|原画面|新画面|原物体|同一物体|'
+    r'(?:(?:只靠|只用|单靠|加上|再加|使用|纯|仅|用|和|加|配合)?(?:闪白|闪黑|白场|黑场|纯黑|纯白|白屏|黑屏|淡入|淡出|淡化|叠化|溶解|同色|同色块|音效|声音|节拍|转场音效|贴纸|无关贴纸|固定角标))+(?:过渡|转场)?)'
+)
+def _describe(item,key,at):
+    raw=item.get(key)
+    text=re.sub(r'[\W_]+','',unicodedata.normalize('NFKC',raw)) if isinstance(raw,str) else ''
+    need(sv.detail(text) and not _EMPTY_TRANSITION.fullmatch(text),f'{at} 帧的「{key}」须写清对象、动作或可辨认的形态。')
+    # “没有硬切”可以是详细观察的一部分，但单独写这句话不足以证明交接。
+    check=re.sub(r'(?:没有|无|避免|未出现|未发生|不存在)(?:硬切|直接切|跳切|直切|突然消失|直接换画面)','',text)
+    need(sv.detail(check) and not _EMPTY_TRANSITION.fullmatch(check) and not any(t in check for t in
+         ('硬切','直接切','跳切','直切','仅淡化','纯闪白','无锚点','无过渡','没有锚点','突然消失','直接换画面')),
+         f'{at} 帧的「{key}」需说明上一画面的可见对象怎样连续带出下一画面。')
+    return text
+
+def _handoff(item,limit,phase):
+    before,mid,after=[item.get(i) for i in ('起帧','分界帧','止帧')]
+    need(all(type(i)==int for i in (before,mid,after)) and 0<=before<mid<after<=limit,'锚点必须从上一画面跨过分界并延续到下一画面。')
+    bridge=item.get('过渡帧')
+    need(type(bridge)==int and before<bridge<after-1,
+         f'{mid} 帧交接缺有效过渡帧。起帧和最后可见帧之间必须能看到变化，止帧不计入。')
+    old,motion,state,new=(_describe(item,k,mid) for k in ('旧画面锚点','连续运动或遮挡','中间状态','新画面承接'))
+    need(state not in (old,motion,new),f'{mid} 帧交接请具体写出第 {bridge} 帧里看得到的变化。')
+    if phase!='plan':
+        _describe(item,'逐帧观察',mid)
+        need(item.get('静音原速连贯') is True and item.get('无硬切') is True,
+             f'{mid} 帧交接需静音原速连看，并逐帧确认没有硬切或动作跳断。')
+
 def check(d,n,phase):
     label=sv.LABEL[phase];r=n.get(label,{}).get('连续性与模板')
     need(isinstance(r,dict),label+'缺连续性与模板记录，旧项目可用 continuity.init(n) 补空表。')
@@ -22,11 +53,7 @@ def check(d,n,phase):
     rows=r.get('逐处交接')
     need(isinstance(rows,list) and all(isinstance(i,dict) for i in rows) and [i.get('分界帧') for i in rows]==frames,'每处换画面须有唯一视觉锚点交接记录。')
     for item in rows:
-        before,mid,after=[item.get(i) for i in ('起帧','分界帧','止帧')]
-        need(all(type(i)==int for i in (before,mid,after)) and 0<=before<mid<after<=limit,'锚点必须从上一画面跨过分界并延续到下一画面。')
-        for k in ['旧画面锚点','连续运动或遮挡','新画面承接']:
-            v=item.get(k);need(sv.detail(v) and not any(t in v for t in ['硬切','直接切','跳切','仅淡化','纯闪白','无锚点','无过渡']),str(mid)+' 帧请明确'+k)
-        if phase!='plan':need(sv.detail(item.get('逐帧观察')) and item.get('无硬切') is True,'请逐帧确认无硬切并写明看到的交接。')
+        _handoff(item,limit,phase)
     ranges=r.get('动画区间');need(isinstance(ranges,list) and ranges,'缺全部可见动画对应的帧区间。')
     used=[];custom=[];templates=[];proofs={}
     supp=json.loads((Path(__file__).resolve().parents[1]/'references/补充模板实测.json').read_text('utf-8-sig'))

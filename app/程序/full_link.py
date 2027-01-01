@@ -6,6 +6,8 @@ import os
 from pathlib import Path
 import threading
 import uuid
+import shlex
+import sys
 
 IDS = ('codex', 'deepseek', 'doubao', 'claude', 'antigravity')
 SLUG = 'framedesk-video-full'
@@ -13,7 +15,8 @@ BEGIN = '<!-- framedesk-video-full:begin v1 -->'
 END = '<!-- framedesk-video-full:end -->'
 LOCK = threading.RLock()
 HOME = Path.home()
-LOCAL = Path(os.environ.get('LOCALAPPDATA') or HOME / 'AppData/Local')
+MAC = sys.platform=='darwin'
+LOCAL = HOME/'Library/Application Support' if MAC else Path(os.environ.get('LOCALAPPDATA') or HOME / 'AppData/Local')
 ROOT = STATE = BASE = DATA = None
 
 
@@ -45,6 +48,13 @@ def paths(k):
 
     if k == 'doubao':
         d = LOCAL / 'Doubao/User Data/Default/.doubao/agent_mode/workspace'
+        if MAC:
+            candidates=[LOCAL/name for name in ('Doubao/User Data/Default/.doubao/agent_mode/workspace',
+                'Doubao/Default/.doubao/agent_mode/workspace','Doubao/.doubao/agent_mode/workspace')]
+            found=[v for v in candidates if v.is_dir()]
+            if len(found)!=1:
+                raise ValueError('未定位唯一的豆包本地工作区。请在支持本地工作的豆包客户端中打开工作区，或复制下方说明。')
+            d=found[0]
         return d / 'AGENTS.md', d / '.user_skills' / SLUG / 'SKILL.md'
     if k == 'antigravity':
         d = HOME / '.gemini'
@@ -53,12 +63,17 @@ def paths(k):
     return d / ('CLAUDE.md' if k == 'claude' else 'AGENTS.md'), d / 'skills' / SLUG / 'SKILL.md'
 
 
+def executable():
+    return Path(sys.executable).resolve() if MAC else ROOT / '程序/python/python.exe'
+
+
 def quote(path):
+    if MAC:return shlex.quote(str(path))
     return "'" + str(path).replace("'", "''") + "'"
 
 
 def rule(k=None):
-    runner = '& ' + quote(ROOT / '程序/python/python.exe') + ' -B -X utf8 '
+    runner = ('' if MAC else '& ') + quote(executable()) + ' -B -X utf8 '
     read = runner + quote(BASE / 'scripts/session_read.py')
     if k in IDS:
         read += ' --client ' + k
@@ -69,11 +84,11 @@ def rule(k=None):
 {priority}
 仅限视频相关任务。工作台的总技能在《{BASE / 'SKILL.md'}》，配套技能在《{ROOT / '技能'}》，四库在《{ROOT / '资源'}》。
 
-每一个新的视频相关对话，包括只问选题、视频要求或选材的对话，第一步都只读运行下面的 PowerShell 命令。逐段按原文末尾提示读完，所有后续命令完整保留 --client、--round 和 --version。每段都要接收到末尾；不得用目录、摘要、旧回执或所记得的要求代替。若版本改变，从第一段重读。末段含当前落盘的素材名称、编号、分支、顺序和待核项。收到【原文结束】才算本次已接收。无法使用命令时，完整读取总技能、references 下的全部 Markdown、assets/general-rules.js 以及本机《{STATE / '思路树.md'}》和思路树目录的工作台笔记原件。缺失、权限受限、截断或记忆未核实时如实说明。
+每一个新的视频相关对话，包括只问选题、视频要求或选材的对话，第一步都只读运行下面的 {"终端" if MAC else "PowerShell"} 命令。逐段按原文末尾提示读完，所有后续命令完整保留 --client、--round 和 --version。每段都要接收到末尾；不得用目录、摘要、旧回执或所记得的要求代替。若版本改变，从第一段重读。末段含当前落盘的素材名称、编号、分支、顺序和待核项。收到【原文结束】才算本次已接收。无法使用命令时，完整读取总技能、references 下的全部 Markdown、assets/general-rules.js 以及本机《{STATE / '思路树.md'}》和思路树目录的工作台笔记原件。缺失、权限受限、截断或记忆未核实时如实说明。
 
     {read} --part 1
 
-每次明确开工、续做或返工前，重读《开场五秒.md》全文。首帧给出看点，精修模板、动作和口播，五秒内沿视觉锚点带入正文。
+每次明确开工、续做或返工前，重读《开场五秒.md》和《锚点与模板.md》全文。所有画面交接都要从上一画面已有的具体视觉锚点出发，连贯地带到下一画面。开场接正文和模板内部也不许硬切。分镜设计过渡帧和中间状态，粗剪和成片分别静音原速连看并逐帧复查。首帧给出看点，精修模板、动作和口播，五秒内沿视觉锚点带入正文。
 
     {opening}
 
@@ -93,7 +108,7 @@ description: 视频制作、剪辑、教程、选题、动画、动效、三维�
 
 def coverage():
     for p in (BASE / 'SKILL.md', BASE / 'scripts/session_read.py', BASE / 'scripts/guide.py',
-              BASE / 'references/开场五秒.md', STATE / '思路树.md', ROOT / '程序/python/python.exe'):
+              BASE / 'references/开场五秒.md', BASE / 'references/锚点与模板.md', STATE / '思路树.md', executable()):
         if not p.is_file() or not p.stat().st_size:
             raise ValueError('工作台文档或运行程序缺失，请完整解压软件。')
     docs = {p.stem: p for p in (BASE / 'references').glob('*.md')}

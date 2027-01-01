@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="298" height="60" viewBox="0 0 298 60" role="img" aria-labelledby="title">
+<title id="title">下载 macOS 版 · M + Intel</title>
+<rect x="1" y="1" width="296" height="58" rx="12" fill="#20211e"/>
+<g fill="none" stroke="#fffaf1" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.85"><path d="M22 34V20q0-2 2-2h17q2 0 2 2v14M18.5 35h28l-2 3q-1 1-2 1h-20q-1 0-2-1z"/><path d="M269 19v14m-5-5 5 5 5-5M260 35v4h18v-4"/></g>
+<text x="57" y="36" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-weight="700" font-size="17.2" fill="#fffaf1">下载 macOS 版</text>
+<rect x="194" y="19" width="57" height="22" rx="5" fill="#fffaf1" opacity=".12"/>
+<text x="222.5" y="34.7" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#fffaf1">M + Intel</text>
+</svg>

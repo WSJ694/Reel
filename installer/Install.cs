@@ -14,8 +14,8 @@ using System.Windows.Forms;
 
 [assembly:AssemblyTitle("Reel 四库完整版安装程序")]
 [assembly:AssemblyProduct("Reel")]
-[assembly:AssemblyVersion("2.1.4.0")]
-[assembly:AssemblyFileVersion("2.1.4.0")]
+[assembly:AssemblyVersion("2.1.5.0")]
+[assembly:AssemblyFileVersion("2.1.5.0")]
 
 public sealed class Block {
     public string name {get;set;}
@@ -213,6 +213,33 @@ sealed class Installer {
         using(var file=new FileStream(path,FileMode.CreateNew,FileAccess.Write,FileShare.None))
             data.CopyTo(file);
     }
+    // 更新只写本次解压创建的临时目录，完成后才由 Install 一次性移入目的地。
+    void Update(string app) {
+        string prefix=Path.GetFullPath(app).TrimEnd('\\')+"\\";
+        Report(999,"正在核对新版工作台和转场要求",true);
+        using(var raw=Assembly.GetExecutingAssembly().GetManifestResourceStream("reel.update"))
+        using(var z=new ZipArchive(raw,ZipArchiveMode.Read,false,Encoding.UTF8)){
+            var e=z.GetEntry("程序/发布清单.json");
+            if(e==null)throw new InvalidDataException("缺更新清单。");
+            System.Collections.Generic.Dictionary<string,object[]> map;
+            using(var f=new StreamReader(e.Open(),Encoding.UTF8)){
+                map=new JavaScriptSerializer(){MaxJsonLength=20000000}.Deserialize<System.Collections.Generic.Dictionary<string,object[]>>(f.ReadToEnd());
+            }
+            foreach(var entry in z.Entries){
+                stop.ThrowIfCancellationRequested();
+                string name=entry.FullName;
+                string dst=Path.GetFullPath(Path.Combine(prefix,name));
+                if(!dst.StartsWith(prefix,StringComparison.OrdinalIgnoreCase)||name.IndexOf(':')>=0||name.IndexOf('\\')>=0||name.Contains("../")||name.StartsWith("/")||entry.Length>32000000)
+                    throw new InvalidDataException("更新文件路径或长度异常。");
+                if(entry!=e&&(!map.ContainsKey(name)||Convert.ToInt64(map[name][1])!=entry.Length))
+                    throw new InvalidDataException("缺少更新条目。");
+                using(var src=entry.Open())
+                using(var writer=new FileStream(dst,FileMode.Create,FileAccess.Write))src.CopyTo(writer);
+                if(entry!=e)using(var f=File.OpenRead(dst))
+                    if(Hash(f,false)!=(string)map[name][0])throw new InvalidDataException("更新内容校验未通过。");
+            }
+        }
+    }
     public string Install(string path,string offline) {
         if(String.IsNullOrWhiteSpace(path))throw new IOException("请选择安装目录。");
         string dest=Path.GetFullPath(path);
@@ -243,6 +270,7 @@ sealed class Installer {
                 if(!File.Exists(Path.Combine(app,"Reel.exe"))||!File.Exists(Path.Combine(app,@"技能\fangmu-motion\SKILL.md"))||!File.Exists(Path.Combine(app,@"程序\发布清单.json")))
                     throw new InvalidDataException("未找到完整入口。");
                 stop.ThrowIfCancellationRequested();
+                Update(app);
                 ExtractHelper("reel.fang",Path.Combine(app,@"程序\fangmu.py"));
                 ExtractHelper("reel.cmd",Path.Combine(app,"Fangmu.cmd"));
                 Directory.Move(app,target);

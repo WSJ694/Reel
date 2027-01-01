@@ -1,5 +1,7 @@
 """在安装目录之外运行，仅核对 Reel 发行清单中的原始文件，不读取个人工作区。"""
 import hashlib
+import os
+import stat
 import json
 from pathlib import Path
 import sys
@@ -16,14 +18,32 @@ def sha(path):
 def verify(root):
     root = root.resolve()
     index = root / "程序/发布清单.json"
-    if sha(index) != "15a0a118d5d9d4830d56bae74a6c3ab93808d1085a10354517f4e1cbf78f549c":
-        raise SystemExit("发行清单与 2.1.4 四库版不一致。")
+    expected = ("c419c9d3e573707f26f5e4b09cf19a195034cb0bc57ff44a1a82cf28fdce28b4" if not (root/"Reel.exe").exists() else
+                "afb87ce96b4b55c14619af8da587ec116b634a58de68d8f1354fb916d9847959")
+    if sha(index) != expected:
+        raise SystemExit("发行清单与 2.1.5 四库版不一致。")
     rows = json.loads(index.read_text(encoding="utf-8-sig"))
+    # 每个父目录只检查一次。只遍历可信清单列出的路径，不进入用户工作区。
+    def regular(p,folder=False):
+        try:
+            st=p.lstat()
+        except OSError:
+            return False
+        if getattr(st,"st_file_attributes",0) & stat.FILE_ATTRIBUTE_REPARSE_POINT:
+            return False
+        return stat.S_ISDIR(st.st_mode) if folder else stat.S_ISREG(st.st_mode)
+    checked = {root}
     failed = 0
     for i, (name, (digest, size)) in enumerate(rows.items(), 1):
         p = root / name
-        if (not p.is_file() or not p.resolve().is_relative_to(root) or p.stat().st_size != size
-                or sha(p) != digest):
+        folder = p.parent
+        if folder not in checked:
+            while folder not in checked:
+                if not folder.is_relative_to(root) or not regular(folder,True):
+                    raise SystemExit(f"目录异常 {folder}")
+                checked.add(folder)
+                folder = folder.parent
+        if (not regular(p) or p.stat().st_size != size or sha(p) != digest):
             print("缺少或已变更", name)
             failed += 1
         if i % 2000 == 0:

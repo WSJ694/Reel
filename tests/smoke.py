@@ -12,10 +12,10 @@ def check(root, work, full=False):
     state.mkdir(parents=True)
     copies = work / "取用"
     copies.mkdir()
-    env = dict(os.environ, USERPROFILE=str(work), LOCALAPPDATA=str(work / "AppData/Local"),
+    env = dict(os.environ, HOME=str(work), USERPROFILE=str(work), LOCALAPPDATA=str(work / "AppData/Local"),
                FD_LIVE="", FD_DATA=str(state), PYTHONDONTWRITEBYTECODE="1")
     backend = root / "程序"
-    py = [str(backend / "python/python.exe"), "-I", "-B", "-X", "utf8"]
+    py = [sys.executable if sys.platform == "darwin" else str(backend / "python/python.exe"), "-I", "-B", "-X", "utf8"]
     skill = root / "技能/make-vertical-tutorial"
     reader = py + [str(skill / "scripts/session_read.py"), "--all"]
 
@@ -26,7 +26,7 @@ def check(root, work, full=False):
     def call(*ops):
         data = "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in ops)
         run = subprocess.run(py + ["worker.py"], input=data, cwd=backend, capture_output=True,
-                             encoding="utf-8", env=env, check=True, timeout=240)
+                             encoding="utf-8", env=env, check=True, timeout=max(240, len(ops)*40))
         out = [json.loads(s) for s in run.stdout.splitlines()]
         assert len(out) == len(ops), run.stderr
         return out
@@ -72,6 +72,7 @@ def check(root, work, full=False):
     first = save(0)
     assert first.get("rev") == 1, first
     text = read()
+    assert all(key in text for key in ("过渡帧","中间状态","静音原速连贯","开场五秒接正文也不例外","同轴翻面","轮廓接力"))
     assert "【原文结束】" in text and own in text and text.index(ids[0]) < text.index(ids[1])
     ids.reverse()
     assert save(0).get("conflict")

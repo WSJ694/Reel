@@ -381,12 +381,28 @@ def fields_for(stage,notes):
     return src
 
 
+def visual_review(d,cfg,notes,phase,resources):
+    """旧项目没有四库入口时也执行同一份逐处交接检查，不改写历史记录。"""
+    if phase not in ("plan","rough","final"):
+        return
+    if cfg.get("四库交付版本"):
+        report = resources.get("四库与交付",{}).get("连续性与模板")
+        if not report:
+            raise ValueError("本阶段缺少逐处视觉交接检查，先按《锚点与模板》核实。")
+    else:
+        import continuity
+        report = continuity.check(d,notes,phase)
+        resources["连续性与模板"] = report
+    # 复核所用手册更新时，旧的签字不应自动沿用到新的版本。
+    resources["视觉锚点手册摘要"] = digest(Path(__file__).resolve().parents[1]/"references"/"锚点与模板.md")
+
+
 def required_tests(stage):
     return {
         "study":["实际查阅范围和缺口","核对桌面全库双审档案和增量缺口，独立核查本期苹果及选题原片","桌面片的具体手法与本期创新取舍","按时码核对原片动画、转场、风格与剪辑动机"],
-        "plan":["镜头的因果和视觉接续","动作循环及跨期雷同","原片秒数、首个动作和本期具体改法是否对应","两类参考怎样改变镜头","视觉方案与动态试镜取舍","审美缺口、实录与素材取得方式"],
-        "rough":["连续静音复看","有声复看及口播留白","连续及分散的重复动作","对照试剪与改版，核查运动、视线交接和声画落点","同类问题返工复核","美术动画摄影与声画剪点的实际表现","观众能否看懂操作和结果","遮标题静音复述可见变化，再只听讲解检查有无新增判断依据"],
-        "final":["实际交付文件及参数","原片全程有声检查","关键帧与前后镜头","回查适用条款及退回项","方法复盘与可迁移边界","按成片时码复证改法效果及下次待验证问题"],
+        "plan":["逐处确认上一画面已有的锚点、过渡帧的变化和新落点，含开场接正文和模板内部","动作循环及跨期雷同","原片秒数、首个动作和本期具体改法是否对应","两类参考怎样改变镜头","视觉方案与动态试镜取舍","审美缺口、实录与素材取得方式"],
+        "rough":["连续静音复看","原速追视锚点，再逐帧核对粗剪每处分界与中间状态，记录跳断和返工位置","有声复看及口播留白","连续及分散的重复动作","对照试剪与改版，核查运动、视线交接和声画落点","同类问题返工复核","美术动画摄影与声画剪点的实际表现","观众能否看懂操作和结果","遮标题静音复述可见变化，再只听讲解检查有无新增判断依据"],
+        "final":["实际交付文件及参数","按实际导出逐处静音原速连看、逐帧核实锚点和落点，检查模板内部、片头和片尾无硬切","原片全程有声检查","关键帧与前后镜头","回查适用条款及退回项","方法复盘与可迁移边界","按成片时码复证改法效果及下次待验证问题"],
     }[stage]
 
 
@@ -449,6 +465,7 @@ def gate(d,cfg,notes,master,stage,submit,probe,*,readonly=False):
             import library_delivery
             resources["四库与交付"],extra=library_delivery.evidence(d,notes,phase,resources.get("视频"),resources.get("MotionFace"))
             flags.extend(extra)
+        visual_review(d,cfg,notes,phase,resources)
         if cfg.get("参赛复核版本") and phase in ("plan","rough","final"):
             import cycles_review
             resources["参赛复核"],extra=cycles_review.evidence(d,notes,phase)

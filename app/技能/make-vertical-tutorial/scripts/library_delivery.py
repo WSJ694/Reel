@@ -170,7 +170,8 @@ def evidence(d,n,phase,video=None,mf=None):
             advice.append("核对无水印权益或授权源工程、成片完整画面和边角，留意移动水印、黑边、音画错位和转码失真。机器检测不能替代目视。")
     if phase!='study':
         out['连续性与模板']=result=continuity.check(d,n,phase)
-        advice.append(f"逐帧核对 {result['交接数']} 处视觉锚点，检查模板内部切换、实际套用和动画并集，自编占比 {result['自编百分比']}%。"+('超过目标，核对替代尝试和披露。' if result['超过目标'] else ''))
+        advice.append("分镜逐处看锚点从哪来、过渡帧如何变化、下一镜接到哪里。" if phase=="plan" else "静音原速连看每处交接，再逐帧对照本版锚点、过渡帧、落点与速度。开场接正文、录屏和嵌套模板也不得硬切或跳断。")
+        advice.append(f"核对 {result['交接数']} 处视觉锚点，检查模板内部切换、实际套用和动画并集，自编占比 {result['自编百分比']}%。"+('超过目标，核对替代尝试和披露。' if result['超过目标'] else ''))
     return out,advice
 
 def main():

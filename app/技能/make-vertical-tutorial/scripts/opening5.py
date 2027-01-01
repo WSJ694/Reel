@@ -25,8 +25,16 @@ def manual():
 def show():
     body, digest = manual()
     print("【每次开工前重读】", MANUAL, digest[:12])
-    print(body)
-    print("【开场五秒原文结束】以上为原文输出，不证明已阅读或已审看。截断时单独运行 guide.py opening 补读。", flush=True)
+    print(body.replace("\r\n", "\n"))
+    path = MANUAL.with_name("锚点与模板.md")
+    raw = path.read_bytes()
+    anchors = raw.decode("utf-8-sig")
+    if not anchors.strip():
+        raise ValueError("视觉锚点手册为空，请恢复原件并重新读取。")
+    print("【开场五秒原文结束】")
+    print("【每次开工前重读 · 全片禁止硬切】", path, hashlib.sha256(raw).hexdigest()[:12])
+    print(anchors.replace("\r\n", "\n"))
+    print("【锚点与模板原文结束】以上为原文输出，不证明已阅读或已审看。截断时单独运行 guide.py opening 补读。", flush=True)
 
 
 def init(notes):
